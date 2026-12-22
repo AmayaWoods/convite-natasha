@@ -1,4 +1,3 @@
-
 /* ========================================
    CONFIGURAÇÕES GERAIS
 ======================================== */
@@ -163,7 +162,6 @@ button {
   text-shadow: 0 1px 2px rgba(255, 235, 196, 0.65);
 }
 
-/* Subiu 10px usando margem negativa no topo */
 .identificacao {
   max-width: 85%;
   margin: -10px 0 9px;
@@ -172,7 +170,6 @@ button {
   font-style: italic;
 }
 
-/* Reduzido em ~2px (0.125rem) no mínimo e no máximo */
 .cabecalho-convite h1 {
   max-width: 95%;
   margin: 0;
@@ -188,14 +185,12 @@ button {
   letter-spacing: 2px;
 }
 
-/* Aumentado em ~2px (0.125rem) no mínimo e no máximo */
 .apresentacao {
   margin: 5px 0 0;
   font-size: clamp(1.025rem, 2.2vw, 1.325rem);
   font-style: italic;
 }
 
-/* Aumentado em ~2px (0.125rem) no mínimo e no máximo */
 .idade {
   margin: 4px 0 10px;
   font-size: clamp(1.325rem, 3.7vw, 2.125rem);
@@ -207,7 +202,6 @@ button {
    BANDEIRA COM O NOME
 ======================================== */
 
-/* Desceu 10px (margin-top) e aumentou levemente o limite de tamanho */
 .imagem-nome {
   display: block;
   margin-top: 10px;
@@ -431,6 +425,46 @@ button {
   transform: translateY(-2px);
 }
 
+/* ========================================
+   ANIMAÇÃO DA CAPA (OPÇÃO 1 - NO CENTRO)
+======================================== */
+
+.animacao-abertura {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1800px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at center,
+      #493426,
+      #211813 75%,
+      #120e0c
+    );
+  opacity: 1;
+  transition: opacity 0.45s ease;
+}
+
+.animacao-abertura.concluida {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.capa-animada {
+  position: relative;
+  width: min(
+    440px,
+    calc(100vw - 32px),
+    calc((100svh - 40px) * 2 / 3)
+  );
+  aspect-ratio: 2 / 3;
+  transform-style: preserve-3d;
+}
+
 .painel-mapa {
   position: absolute;
   top: 0;
@@ -440,41 +474,37 @@ button {
   background-repeat: no-repeat;
   background-size: 200% 100%;
   background-color: #c99b5f;
-  /* Removemos backface-visibility: hidden para a parte de trás da aba continuar visível ao abrir mais de 90° */
   transform-style: preserve-3d;
   will-change: transform;
-  /* Sombra sutil para dar profundidade 3D ao abrir */
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 
 /* METADE ESQUERDA:
-   Dobradiça na borda ESQUERDA. Abre puxando o centro para fora/esquerda. */
+   Dobradiça no centro (right center), dobra para frente (+95deg). */
 .painel-esquerdo {
   left: 0;
-  transform-origin: left center;
+  transform-origin: right center;
   transform: rotateY(0deg);
   background-position: left center;
 }
 
 /* METADE DIREITA:
-   Dobradiça na borda DIREITA. Abre puxando o centro para fora/direita. */
+   Dobradiça no centro (left center), dobra para frente (-95deg). */
 .painel-direito {
   right: 0;
-  transform-origin: right center;
+  transform-origin: left center;
   transform: rotateY(0deg);
   background-position: right center;
 }
 
-/* ========================================
-   ABERTURA (Abre até 140deg para sair da frente do convite)
-======================================== */
+/* ABERTURA */
 
 .animacao-abertura.abrindo .painel-esquerdo {
-  animation: abrirEsquerda 2.8s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+  animation: abrirEsquerda 3.2s cubic-bezier(0.45, 0, 0.2, 1) forwards;
 }
 
 .animacao-abertura.abrindo .painel-direito {
-  animation: abrirDireita 2.8s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+  animation: abrirDireita 3.2s cubic-bezier(0.45, 0, 0.2, 1) forwards;
 }
 
 @keyframes abrirEsquerda {
@@ -482,7 +512,7 @@ button {
     transform: rotateY(0deg);
   }
   to {
-    transform: rotateY(-140deg);
+    transform: rotateY(95deg);
   }
 }
 
@@ -491,150 +521,7 @@ button {
     transform: rotateY(0deg);
   }
   to {
-    transform: rotateY(140deg);
+    transform: rotateY(-95deg);
   }
 }
 
-/* ========================================
-   FECHAMENTO (Sem piscar)
-======================================== */
-
-.animacao-abertura.estado-aberto .painel-esquerdo {
-  transform: rotateY(-140deg);
-}
-
-.animacao-abertura.estado-aberto .painel-direito {
-  transform: rotateY(140deg);
-}
-
-/* O "both" no final garante que o quadro inicial (140deg) seja aplicado imediatamente, evitando o flash */
-.animacao-abertura.fechando .painel-esquerdo {
-  animation: fecharEsquerda 2.8s cubic-bezier(0.45, 0, 0.2, 1) both;
-}
-
-.animacao-abertura.fechando .painel-direito {
-  animation: fecharDireita 2.8s cubic-bezier(0.45, 0, 0.2, 1) both;
-}
-
-@keyframes fecharEsquerda {
-  from {
-    transform: rotateY(-140deg);
-  }
-  to {
-    transform: rotateY(0deg);
-  }
-}
-
-@keyframes fecharDireita {
-  from {
-    transform: rotateY(140deg);
-  }
-  to {
-    transform: rotateY(0deg);
-  }
-}
-/* ========================================
-   RESPONSIVIDADE
-======================================== */
-
-@media (max-width: 650px) {
-  .abertura {
-    padding: 15px 10px;
-  }
-
-  .capa-inicial {
-    width: min(
-      440px,
-      calc(100vw - 32px),
-      calc((100svh - 120px) * 2 / 3)
-    );
-    gap: 18px;
-  }
-
-  .convite-principal {
-    padding: 8px 5px 25px;
-  }
-
-  .pergaminho {
-    border-width: 4px;
-  }
-
-  .cabecalho-convite {
-    padding-top: 42%;
-  }
-
-  .identificacao {
-    margin-bottom: 7px;
-  }
-
-  .divisor-decorativo {
-    margin: 8px 0;
-  }
-
-  .imagem-nome {
-    width: 68%;
-    max-height: 85px;
-  }
-
-  .corpo-mapa {
-    padding: 12px 5% 22px;
-  }
-
-  .mensagem-central {
-    margin-bottom: 8px;
-    padding: 10px 8px;
-  }
-
-  .detalhe {
-    padding: 16px 8px;
-  }
-
-  .dress-code {
-    margin-top: 8px;
-    margin-bottom: 8px;
-    padding: 12px 10px;
-  }
-
-  .rodape-convite {
-    margin-top: 5px;
-    padding-top: 8px;
-  }
-}
-
-@media (max-width: 380px) {
-  .botao-magico {
-    padding: 11px 20px;
-    font-size: 0.78rem;
-  }
-
-  .cabecalho-convite h1 {
-    font-size: 1.3rem;
-  }
-
-  .idade {
-    margin-bottom: 7px;
-  }
-
-  .imagem-nome {
-    width: 72%;
-  }
-
-  .dress-code p {
-    font-size: 0.9rem;
-  }
-}
-
-/* ========================================
-   ACESSIBILIDADE
-======================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
