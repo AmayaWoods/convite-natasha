@@ -2,130 +2,184 @@
 document.addEventListener("DOMContentLoaded", function () {
   const abertura = document.getElementById("abertura");
   const mapa = document.getElementById("mapa");
+  const animacao = document.getElementById("animacao-abertura");
 
   const botaoAbrir = document.getElementById("abrir-mapa");
   const botaoFechar = document.getElementById("fechar-mapa");
 
-  const musica = document.getElementById("musica");
+  const trilha = document.getElementById("trilha-sonora");
 
   const movimentoReduzido = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   );
 
-  const TEMPO_ANIMACAO = 2600;
+  const TEMPO_ANIMACAO = movimentoReduzido.matches ? 50 : 3550;
+  const TEMPO_DESAPARECER = movimentoReduzido.matches ? 0 : 450;
 
   let animando = false;
   let temporizador = null;
+  let temporizadorFinal = null;
 
-  function limparTemporizador() {
-    if (temporizador !== null) {
-      clearTimeout(temporizador);
-      temporizador = null;
-    }
-  }
+  function limparTemporizadores() {
+    clearTimeout(temporizador);
+    clearTimeout(temporizadorFinal);
 
-  function pararMusica() {
-    musica.pause();
-    musica.currentTime = 0;
+    temporizador = null;
+    temporizadorFinal = null;
   }
 
   function iniciarMusica() {
-    musica.volume = 0.45;
+    if (!trilha) return;
 
-    const tentativa = musica.play();
+    trilha.volume = 0.45;
 
-    if (tentativa && typeof tentativa.catch === "function") {
-      tentativa.catch(function () {
-        // Alguns navegadores podem bloquear a reprodução.
-        // O convite continua funcionando normalmente.
+    const reproducao = trilha.play();
+
+    if (reproducao && typeof reproducao.catch === "function") {
+      reproducao.catch(function () {
+        // O navegador pode bloquear a reprodução automática.
       });
     }
   }
 
-  function voltarParaCapa() {
-    limparTemporizador();
+  function prepararAnimacao() {
+    limparTemporizadores();
 
-    mapa.classList.remove(
+    animacao.hidden = false;
+
+    animacao.classList.remove(
       "abrindo",
       "fechando",
-      "mapa-aberto",
-      "preparando-fechamento"
+      "estado-aberto",
+      "concluida"
     );
 
-    mapa.hidden = true;
-    abertura.hidden = false;
+    void animacao.offsetWidth;
+  }
 
-    pararMusica();
+  function finalizarAbertura() {
+    animacao.classList.remove("abrindo");
+    animacao.classList.add("concluida");
 
-    window.scrollTo(0, 0);
-    animando = false;
+    temporizadorFinal = setTimeout(function () {
+      animacao.hidden = true;
+
+      animacao.classList.remove(
+        "concluida",
+        "abrindo",
+        "fechando",
+        "estado-aberto"
+      );
+
+      animando = false;
+      temporizadorFinal = null;
+    }, TEMPO_DESAPARECER);
   }
 
   function abrirMapa() {
     if (animando) return;
 
     animando = true;
-    limparTemporizador();
+    limparTemporizadores();
 
-    abertura.hidden = true;
+    // O convite aparece por baixo da capa animada.
     mapa.hidden = false;
+    abertura.hidden = true;
 
     window.scrollTo(0, 0);
 
+    // A música começa no clique do usuário.
     iniciarMusica();
 
     if (movimentoReduzido.matches) {
-      mapa.classList.add("mapa-aberto");
+      animacao.hidden = true;
       animando = false;
       return;
     }
 
-    mapa.classList.remove(
-      "mapa-aberto",
-      "fechando",
-      "preparando-fechamento"
-    );
+    prepararAnimacao();
 
-    void mapa.offsetWidth;
-
-    mapa.classList.add("abrindo");
+    // As duas metades começam fechadas, no centro.
+    animacao.classList.add("abrindo");
 
     temporizador = setTimeout(function () {
-      mapa.classList.remove("abrindo");
-      mapa.classList.add("mapa-aberto");
-
+      finalizarAbertura();
       temporizador = null;
-      animando = false;
     }, TEMPO_ANIMACAO);
+  }
+
+  function finalizarFechamento() {
+    animacao.classList.add("concluida");
+
+    temporizadorFinal = setTimeout(function () {
+      animacao.hidden = true;
+
+      animacao.classList.remove(
+        "concluida",
+        "abrindo",
+        "fechando",
+        "estado-aberto"
+      );
+
+      mapa.hidden = true;
+      abertura.hidden = false;
+
+      window.scrollTo(0, 0);
+
+      if (trilha) {
+        trilha.pause();
+        trilha.currentTime = 0;
+      }
+
+      animando = false;
+      temporizadorFinal = null;
+    }, TEMPO_DESAPARECER);
   }
 
   function fecharMapa() {
     if (animando) return;
 
     animando = true;
-    limparTemporizador();
+    limparTemporizadores();
 
     if (movimentoReduzido.matches) {
-      voltarParaCapa();
+      mapa.hidden = true;
+      abertura.hidden = false;
+
+      if (trilha) {
+        trilha.pause();
+        trilha.currentTime = 0;
+      }
+
+      window.scrollTo(0, 0);
+      animando = false;
       return;
     }
 
-    mapa.classList.remove("mapa-aberto", "abrindo");
+    prepararAnimacao();
 
-    mapa.classList.add("preparando-fechamento");
+    // Posiciona as metades na posição aberta.
+    animacao.classList.add("estado-aberto");
 
-    void mapa.offsetWidth;
+    void animacao.offsetWidth;
 
-    mapa.classList.remove("preparando-fechamento");
-    mapa.classList.add("fechando");
+    // As metades voltam das extremidades para o centro.
+    animacao.classList.remove("estado-aberto");
+    animacao.classList.add("fechando");
 
     temporizador = setTimeout(function () {
-      voltarParaCapa();
+      finalizarFechamento();
+      temporizador = null;
     }, TEMPO_ANIMACAO);
   }
 
   botaoAbrir.addEventListener("click", abrirMapa);
   botaoFechar.addEventListener("click", fecharMapa);
 
-  voltarParaCapa();
+  // O site sempre começa com o mapa fechado.
+  mapa.hidden = true;
+  animacao.hidden = true;
+  abertura.hidden = false;
+
+  animando = false;
 });
