@@ -426,7 +426,7 @@ button {
 }
 
 /* ========================================
-   ANIMAÇÃO DA CAPA (OPÇÃO 1 - NO CENTRO)
+   ANIMAÇÃO DA CAPA (PORTA DE GUARDA-ROUPA)
 ======================================== */
 
 .animacao-abertura {
@@ -479,26 +479,25 @@ button {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 
-/* METADE ESQUERDA:
-   Dobradiça no centro (right center), dobra para frente (+95deg). */
+/* PORTA ESQUERDA:
+   Dobradiça na borda externa esquerda (left center), abre para fora (-95deg) */
 .painel-esquerdo {
   left: 0;
-  transform-origin: right center;
+  transform-origin: left center;
   transform: rotateY(0deg);
   background-position: left center;
 }
 
-/* METADE DIREITA:
-   Dobradiça no centro (left center), dobra para frente (-95deg). */
+/* PORTA DIREITA:
+   Dobradiça na borda externa direita (right center), abre para fora (+95deg) */
 .painel-direito {
   right: 0;
-  transform-origin: left center;
+  transform-origin: right center;
   transform: rotateY(0deg);
   background-position: right center;
 }
 
-/* ABERTURA */
-
+/* ABERTURA (Como porta de guarda-roupa abrindo para fora) */
 .animacao-abertura.abrindo .painel-esquerdo {
   animation: abrirEsquerda 3.2s cubic-bezier(0.45, 0, 0.2, 1) forwards;
 }
@@ -512,7 +511,7 @@ button {
     transform: rotateY(0deg);
   }
   to {
-    transform: rotateY(95deg);
+    transform: rotateY(-95deg);
   }
 }
 
@@ -521,39 +520,45 @@ button {
     transform: rotateY(0deg);
   }
   to {
-    transform: rotateY(-95deg);
+    transform: rotateY(95deg);
   }
 }
 
-/* FECHAMENTO */
+/* FECHAMENTO (Voltando de fora para o centro) */
 .animacao-abertura.estado-aberto .painel-esquerdo {
-transform: rotateY(95deg);
+  transform: rotateY(-95deg);
 }
+
 .animacao-abertura.estado-aberto .painel-direito {
-transform: rotateY(-95deg);
+  transform: rotateY(95deg);
 }
+
 .animacao-abertura.fechando .painel-esquerdo {
-animation: fecharEsquerda 3.2s cubic-bezier(0.45, 0, 0.2, 1) both;
+  animation: fecharEsquerda 3.2s cubic-bezier(0.45, 0, 0.2, 1) both;
 }
+
 .animacao-abertura.fechando .painel-direito {
-animation: fecharDireita 3.2s cubic-bezier(0.45, 0, 0.2, 1) both;
+  animation: fecharDireita 3.2s cubic-bezier(0.45, 0, 0.2, 1) both;
 }
+
 @keyframes fecharEsquerda {
-from {
-transform: rotateY(95deg);
+  from {
+    transform: rotateY(-95deg);
+  }
+  to {
+    transform: rotateY(0deg);
+  }
 }
-to {
-transform: rotateY(0deg);
-}
-}
+
 @keyframes fecharDireita {
-from {
-transform: rotateY(-95deg);
+  from {
+    transform: rotateY(95deg);
+  }
+  to {
+    transform: rotateY(0deg);
+  }
 }
-to {
-transform: rotateY(0deg);
-}
-}
+
 /* ========================================
 RESPONSIVIDADE
 ======================================== */
