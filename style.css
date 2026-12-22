@@ -90,6 +90,7 @@ button {
 
 .botao-magico:focus-visible,
 .botao-fechar:focus-visible,
+.controle-musica:focus-visible,
 .link-localizacao:focus-visible {
   outline: 3px solid #d8b875;
   outline-offset: 4px;
@@ -329,7 +330,7 @@ button {
 }
 
 /* ========================================
-   DRESS CODE
+   DRESS CODE - SEM FUNDO DE CARTÃO
 ======================================== */
 
 .dress-code {
@@ -339,9 +340,9 @@ button {
   padding: 20px 18px;
   text-align: center;
   color: #4b3020;
-  background: rgba(235, 211, 168, 0.72);
-  border-top: 1px solid rgba(105, 62, 34, 0.5);
-  border-bottom: 1px solid rgba(105, 62, 34, 0.5);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 
 .ornamento {
@@ -366,6 +367,7 @@ button {
   line-height: 1.3;
   font-weight: normal;
   font-style: italic;
+  text-shadow: 0 1px 2px #f5dfb7;
 }
 
 .dress-code p {
@@ -373,6 +375,7 @@ button {
   margin: 10px auto;
   font-size: clamp(0.95rem, 2.5vw, 1.08rem);
   line-height: 1.6;
+  text-shadow: 0 1px 2px #f5dfb7;
 }
 
 .casas-hogwarts {
@@ -415,11 +418,34 @@ button {
 }
 
 /* ========================================
+   CONTROLE DA MÚSICA
+======================================== */
+
+.controle-musica {
+  display: block;
+  margin: 18px auto 0;
+  padding: 8px 14px;
+  color: #70251d;
+  background: transparent;
+  border: 1px solid rgba(112, 37, 29, 0.55);
+  border-radius: 2px;
+  font-size: 0.82rem;
+  font-style: italic;
+  transition: background 0.2s, color 0.2s;
+}
+
+.controle-musica:hover {
+  color: #f2dfbd;
+  background: #70251d;
+}
+
+/* ========================================
    BOTÃO DE FECHAMENTO
 ======================================== */
 
 .botao-fechar {
-  margin-top: 18px;
+  display: block;
+  margin: 18px auto 0;
   padding: 12px 25px;
   background: #70251d;
   color: #f2dfbd;
@@ -438,7 +464,7 @@ button {
 }
 
 /* ========================================
-   CAPA DIVIDIDA EM PAINÉIS
+   PAINÉIS DA CAPA
 ======================================== */
 
 .dobras-mapa {
@@ -476,6 +502,7 @@ button {
   background-color: #c99b5f;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
   will-change: transform;
 }
 
@@ -497,22 +524,22 @@ button {
   border-left: 1px solid rgba(61, 29, 15, 0.45);
 }
 
-/* Depois de abrir, os painéis deixam de existir visualmente. */
+/* Quando termina a abertura, os painéis somem. */
 .mapa-aberto .dobras-mapa {
   display: none;
 }
 
 /* ========================================
    ANIMAÇÃO DE ABERTURA
-   Cada lado se afasta do centro.
+   As capas se afastam do centro.
 ======================================== */
 
 .convite-principal.abrindo .painel-esquerdo {
-  animation: abrirPainelEsquerdo 1.4s cubic-bezier(0.55, 0.05, 0.35, 1) forwards;
+  animation: abrirPainelEsquerdo 4s cubic-bezier(0.45, 0, 0.25, 1) forwards;
 }
 
 .convite-principal.abrindo .painel-direito {
-  animation: abrirPainelDireito 1.4s cubic-bezier(0.55, 0.05, 0.35, 1) forwards;
+  animation: abrirPainelDireito 4s cubic-bezier(0.45, 0, 0.25, 1) forwards;
 }
 
 @keyframes abrirPainelEsquerdo {
@@ -521,7 +548,7 @@ button {
   }
 
   to {
-    transform: translateY(-50%) rotateY(105deg);
+    transform: translateY(-50%) rotateY(-115deg);
   }
 }
 
@@ -531,7 +558,7 @@ button {
   }
 
   to {
-    transform: translateY(-50%) rotateY(-105deg);
+    transform: translateY(-50%) rotateY(115deg);
   }
 }
 
@@ -540,28 +567,29 @@ button {
 ======================================== */
 
 .preparando-fechamento .painel-esquerdo {
-  transform: translateY(-50%) rotateY(105deg);
+  transform: translateY(-50%) rotateY(-115deg);
 }
 
 .preparando-fechamento .painel-direito {
-  transform: translateY(-50%) rotateY(-105deg);
+  transform: translateY(-50%) rotateY(115deg);
 }
 
 /* ========================================
    ANIMAÇÃO DE FECHAMENTO
+   As capas voltam das laterais ao centro.
 ======================================== */
 
 .convite-principal.fechando .painel-esquerdo {
-  animation: fecharPainelEsquerdo 1.4s cubic-bezier(0.55, 0.05, 0.35, 1) forwards;
+  animation: fecharPainelEsquerdo 4s cubic-bezier(0.45, 0, 0.25, 1) forwards;
 }
 
 .convite-principal.fechando .painel-direito {
-  animation: fecharPainelDireito 1.4s cubic-bezier(0.55, 0.05, 0.35, 1) forwards;
+  animation: fecharPainelDireito 4s cubic-bezier(0.45, 0, 0.25, 1) forwards;
 }
 
 @keyframes fecharPainelEsquerdo {
   from {
-    transform: translateY(-50%) rotateY(105deg);
+    transform: translateY(-50%) rotateY(-115deg);
   }
 
   to {
@@ -571,7 +599,7 @@ button {
 
 @keyframes fecharPainelDireito {
   from {
-    transform: translateY(-50%) rotateY(-105deg);
+    transform: translateY(-50%) rotateY(115deg);
   }
 
   to {
