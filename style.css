@@ -45,23 +45,11 @@ button {
   display: none !important;
 }
 
-/* TEXTURA DO PERGAMINHO */
+/* TEXTURA */
 
 .abertura,
 .pergaminho {
-  background-color: #d9c293;
-  background-image:
-    radial-gradient(ellipse at 15% 20%, #fff0c455 0 5%, transparent 25%),
-    radial-gradient(ellipse at 85% 75%, #76502b33 0 4%, transparent 28%),
-    radial-gradient(ellipse at 50% 50%, transparent 45%, #68472644 100%),
-    repeating-linear-gradient(
-      8deg,
-      transparent 0,
-      transparent 35px,
-      #7253330c 36px,
-      transparent 38px
-    ),
-    linear-gradient(135deg, #edddb8, #c7a875 55%, #e5d1a5);
+  background-color: #dfc18b;
 }
 
 /* ABERTURA */
@@ -76,6 +64,17 @@ button {
   position: relative;
   overflow: hidden;
   border: 12px double #634526;
+  background:
+    radial-gradient(ellipse at 15% 20%, #fff0c455 0 5%, transparent 25%),
+    radial-gradient(ellipse at 85% 75%, #76502b33 0 4%, transparent 28%),
+    repeating-linear-gradient(
+      8deg,
+      transparent 0,
+      transparent 35px,
+      #7253330c 36px,
+      transparent 38px
+    ),
+    linear-gradient(135deg, #edddb8, #c7a875 55%, #e5d1a5);
   box-shadow: inset 0 0 100px #60402088;
 }
 
@@ -125,6 +124,7 @@ button {
 .botao-fechar {
   padding: 15px 32px;
   border: 1px solid #3d2919;
+  border-radius: 4px;
   background: #392719;
   color: #e8d5aa;
   font-size: 1rem;
@@ -148,7 +148,7 @@ button {
   color: #71502f;
 }
 
-/* TRANSIÇÃO DAS PEGADAS */
+/* TRANSIÇÃO */
 
 .transicao {
   min-height: 100vh;
@@ -157,8 +157,7 @@ button {
   justify-content: center;
   text-align: center;
   padding: 25px;
-  background:
-    radial-gradient(ellipse at center, #e8d5ac, #705035);
+  background: radial-gradient(ellipse at center, #e8d5ac, #705035);
 }
 
 .pergaminho-transicao {
@@ -229,73 +228,62 @@ button {
   padding: 35px 18px;
   justify-content: center;
   align-items: flex-start;
-  background:
-    radial-gradient(ellipse at center, #735438, #17120f);
+  background: radial-gradient(ellipse at center, #735438, #17120f);
 }
 
-/* MAPA ILUSTRADO */
+/* PERGAMINHO ILUSTRADO */
 
 .pergaminho {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   width: min(100%, 900px);
-  padding: clamp(180px, 22vw, 240px) clamp(25px, 5vw, 60px) 60px;
+  padding: 245px clamp(25px, 5vw, 60px) 55px;
   text-align: center;
-  border: none;
+  border: 8px double #684929;
   box-shadow:
     0 0 0 5px #2b1d13,
-    0 0 40px #000b;
+    0 0 40px #000b,
+    inset 0 0 45px #805b3233;
 
-  background-color: #d9ad6c;
-  background-image: url("mapa-fundo.png");
-  background-repeat: no-repeat;
-  background-position: center top;
-  background-size: 100% 100%;
-}
-
-/* DETALHES DE TINTA NAS BORDAS */
-
-.pergaminho::before,
-.pergaminho::after {
-  position: absolute;
-  z-index: -1;
-  color: #67482b;
-  opacity: 0.28;
-  font-size: 5rem;
-  pointer-events: none;
-}
-
-.pergaminho::before {
-  content: "✧";
-  top: 12px;
-  left: 18px;
-}
-
-.pergaminho::after {
-  content: "✧";
-  right: 18px;
-  bottom: 12px;
+  /* Mantém a proporção original da ilustração */
+  background-color: #dfc18b;
+  background-image:
+    url("mapa-fundo.png"),
+    radial-gradient(ellipse at 50% 50%, #f4dfb5, #d7b77f);
+  background-repeat: no-repeat, repeat;
+  background-position: center top, center;
+  background-size: 100% auto, auto;
 }
 
 /* CABEÇALHO */
 
+.cabecalho-convite {
+  position: relative;
+  z-index: 1;
+  padding: 22px 16px;
+  background: #f2dfb5d9;
+  border: 1px solid #80613b99;
+  box-shadow: 0 3px 12px #68492922;
+}
+
 .identificacao {
-  font-size: 0.9rem;
+  margin: 0 0 18px;
+  font-size: clamp(0.85rem, 2.5vw, 1rem);
   font-style: italic;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
 }
 
 h1 {
-  margin: 25px 0;
+  margin: 18px 0;
   font-size: clamp(2rem, 6vw, 4rem);
   line-height: 1.1;
   text-transform: uppercase;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
 }
 
 .divisor-decorativo {
-  margin: 25px 0;
+  margin: 20px 0;
   color: #76512e;
   letter-spacing: 5px;
 }
@@ -313,62 +301,62 @@ h1 {
 
 .nome-aniversariante {
   display: inline-block;
-  margin: 12px 0 30px;
-  padding: 15px 30px;
+  margin: 15px 0 5px;
+  padding: 13px 25px;
   color: #f2dfb8;
   background: #70251d;
   border: 3px double #d7b879;
-  border-radius: 8px;
-  font-size: clamp(2rem, 5vw, 3.3rem);
+  border-radius: 7px;
+  font-size: clamp(1.8rem, 5vw, 3.3rem);
   font-style: italic;
   font-weight: normal;
   box-shadow: 0 4px 8px #4a281e66;
 }
 
-/* ÁREA ILUSTRATIVA DO MAPA */
+/* FRASE CENTRAL */
 
 .ilustracao-mapa {
   position: relative;
   margin: 35px 0;
-  padding: 35px 15px;
+  padding: 20px 15px;
   border-top: 1px dashed #76512e;
   border-bottom: 1px dashed #76512e;
   font-style: italic;
-  font-size: 1.15rem;
-  background:
-    linear-gradient(90deg, transparent, #8b663322, transparent);
+  font-size: clamp(1rem, 3vw, 1.2rem);
+  background: #f2dfb5c9;
+}
+
+.ilustracao-mapa p {
+  margin: 0;
 }
 
 .ilustracao-mapa::before,
 .ilustracao-mapa::after {
-  content: "⌁";
+  content: "✦";
   display: block;
   color: #76512e;
-  font-size: 2rem;
-  opacity: 0.65;
-}
-
-.ilustracao-mapa span {
-  display: block;
-  margin-top: 15px;
-  letter-spacing: 7px;
+  font-size: 1.3rem;
+  opacity: 0.75;
 }
 
 /* INFORMAÇÕES DA FESTA */
 
 .detalhes-festa {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin: 40px 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 35px 0;
+  align-items: stretch;
 }
 
 .detalhe {
+  min-width: 0;
   padding: 22px 12px;
   border: 1px solid #80613b99;
   outline: 1px dashed #80613b66;
-  outline-offset: 5px;
-  background: #f1dfb4dd;
+  outline-offset: 3px;
+  background: #f2dfb5e8;
+  box-shadow: 0 3px 10px #68492922;
 }
 
 .simbolo {
@@ -380,23 +368,24 @@ h1 {
   margin: 12px 0;
   font-size: 1rem;
   text-transform: uppercase;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
 }
 
 .detalhe p {
-  margin: 8px 0;
+  margin: 9px 0;
   line-height: 1.5;
   font-size: 0.95rem;
+  overflow-wrap: anywhere;
 }
 
 .link-localizacao {
   display: inline-block;
   margin-top: 15px;
-  padding: 8px 12px;
+  padding: 10px 13px;
   color: #f2dfb8;
   background: #70251d;
   border: 1px solid #4d211b;
-  border-radius: 20px;
+  border-radius: 22px;
   font-weight: bold;
   text-decoration: none;
   transition: 0.3s ease;
@@ -409,21 +398,51 @@ h1 {
 /* RODAPÉ */
 
 .rodape-convite {
-  margin-top: 45px;
+  position: relative;
+  z-index: 1;
+  margin-top: 40px;
+  padding: 25px 18px;
   line-height: 1.8;
+  background: #f2dfb5e8;
+  border: 1px solid #80613b99;
+  box-shadow: 0 3px 12px #68492922;
+}
+
+.rodape-convite p {
+  margin: 8px 0;
 }
 
 .frase-final {
-  margin-top: 20px;
+  margin-top: 18px;
   font-size: 1.5rem;
   font-style: italic;
 }
 
 .botao-fechar {
-  margin-top: 25px;
+  margin-top: 22px;
 }
 
-/* CELULAR */
+/* TABLETS */
+
+@media (max-width: 800px) {
+  .convite-principal {
+    padding: 20px 12px;
+  }
+
+  .pergaminho {
+    padding: 210px 25px 40px;
+  }
+
+  .detalhes-festa {
+    gap: 12px;
+  }
+
+  .detalhe {
+    padding: 18px 10px;
+  }
+}
+
+/* CELULARES */
 
 @media (max-width: 650px) {
   .abertura {
@@ -435,31 +454,82 @@ h1 {
     font-size: 4rem;
   }
 
-  .detalhes-festa {
-    grid-template-columns: 1fr;
-    gap: 22px;
-  }
-
   .convite-principal {
-    padding: 15px 10px;
+    padding: 10px 7px;
   }
 
   .pergaminho {
-    padding: 145px 20px 35px;
-    border-width: 0;
-    background-size: 100% 100%;
+    width: 100%;
+    padding: 220px 15px 25px;
+    border-width: 5px;
+    background-size: 100% auto, auto;
+  }
+
+  .cabecalho-convite {
+    padding: 18px 12px;
+  }
+
+  h1 {
+    letter-spacing: 1px;
   }
 
   .nome-aniversariante {
     padding: 12px 15px;
-    font-size: clamp(1.8rem, 8vw, 2.5rem);
+  }
+
+  .ilustracao-mapa {
+    margin: 25px 0;
+    padding: 17px 10px;
+  }
+
+  .detalhes-festa {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin: 28px 0;
   }
 
   .detalhe {
-    padding: 20px 15px;
+    padding: 20px 16px;
   }
 
-  .h1 {
+  .detalhe p {
+    font-size: 1rem;
+  }
+
+  .rodape-convite {
+    margin-top: 30px;
+    padding: 22px 12px;
+  }
+
+  .frase-final {
+    font-size: 1.4rem;
+  }
+
+  .botao-fechar {
+    width: 100%;
+    max-width: 340px;
+    padding: 15px 12px;
+  }
+}
+
+/* TELAS MUITO PEQUENAS */
+
+@media (max-width: 380px) {
+  .pergaminho {
+    padding: 190px 12px 22px;
+  }
+
+  .identificacao {
+    font-size: 0.8rem;
+  }
+
+  .nome-aniversariante {
+    font-size: 1.8rem;
+  }
+
+  .botao-magico,
+  .botao-fechar {
+    font-size: 0.85rem;
     letter-spacing: 1px;
   }
 }
