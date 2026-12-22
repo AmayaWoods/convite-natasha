@@ -1,3 +1,4 @@
+
 /* ========================================
    CONFIGURAÇÕES GERAIS
 ======================================== */
@@ -153,7 +154,7 @@ button {
 
 .cabecalho-convite {
   width: 100%;
-  padding: 42% 7% 8%;
+  padding: 22% 7% 8%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -164,36 +165,47 @@ button {
 
 .identificacao {
   max-width: 85%;
-  margin: -10px 0 9px;
-  font-size: clamp(0.78rem, 2vw, 1.05rem);
+  margin: 0 0 4%;
+  font-size: clamp(0.9rem, 2.5vw, 1.4rem);
   letter-spacing: 1px;
   font-style: italic;
+  line-height: 1.3;
+}
+
+.simbolo-reliquias {
+  display: block;
+  width: clamp(58px, 10%, 100px);
+  height: auto;
+  object-fit: contain;
+  margin: 1% auto 5%;
+  filter: drop-shadow(0 1px 1px rgba(255, 235, 196, 0.5));
 }
 
 .cabecalho-convite h1 {
   max-width: 95%;
   margin: 0;
-  font-size: clamp(1.275rem, 4.5vw, 2.975rem);
+  font-size: clamp(1.35rem, 4.5vw, 2.975rem);
   line-height: 1.15;
   text-transform: uppercase;
 }
 
 .divisor-decorativo {
-  margin: 12px 0;
+  width: 78%;
+  margin: 5% 0;
   color: #762d27;
   font-size: clamp(0.8rem, 2vw, 1.2rem);
   letter-spacing: 2px;
 }
 
 .apresentacao {
-  margin: 5px 0 0;
-  font-size: clamp(1.025rem, 2.2vw, 1.325rem);
+  margin: 1% 0 0;
+  font-size: clamp(1.1rem, 2.8vw, 1.7rem);
   font-style: italic;
 }
 
 .idade {
-  margin: 4px 0 10px;
-  font-size: clamp(1.325rem, 3.7vw, 2.125rem);
+  margin: 2% 0 3%;
+  font-size: clamp(1.4rem, 3.7vw, 2.125rem);
   font-weight: normal;
   font-style: italic;
 }
@@ -204,9 +216,9 @@ button {
 
 .imagem-nome {
   display: block;
-  margin-top: 10px;
-  width: min(67%, 315px);
-  max-height: 112px;
+  margin: 1% auto 0;
+  width: min(82%, 620px);
+  max-height: 150px;
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 4px 5px rgba(49, 23, 13, 0.3));
@@ -426,7 +438,7 @@ button {
 }
 
 /* ========================================
-   ANIMAÇÃO DA CAPA (PORTA DE GUARDA-ROUPA)
+   CAMADA DA ANIMAÇÃO
 ======================================== */
 
 .animacao-abertura {
@@ -438,13 +450,7 @@ button {
   align-items: center;
   perspective: 1800px;
   overflow: hidden;
-  background:
-    radial-gradient(
-      ellipse at center,
-      #493426,
-      #211813 75%,
-      #120e0c
-    );
+  background: transparent;
   opacity: 1;
   transition: opacity 0.45s ease;
 }
@@ -454,8 +460,157 @@ button {
   pointer-events: none;
 }
 
+/* ========================================
+   FUNDO DE PERGAMINHO
+   FICA ATRÁS DAS DUAS PORTAS
+======================================== */
+
+.fundo-caminhada {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+
+  background-color: #c99b5f;
+  background-image:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(255, 224, 165, 0.9) 0%,
+      rgba(226, 181, 111, 0.65) 55%,
+      rgba(112, 61, 29, 0.55) 100%
+    ),
+    repeating-linear-gradient(
+      12deg,
+      rgba(92, 48, 22, 0.07) 0px,
+      rgba(92, 48, 22, 0.07) 1px,
+      transparent 2px,
+      transparent 7px
+    ),
+    repeating-linear-gradient(
+      95deg,
+      rgba(255, 239, 195, 0.12) 0px,
+      rgba(255, 239, 195, 0.12) 2px,
+      transparent 3px,
+      transparent 9px
+    );
+
+  box-shadow:
+    inset 0 0 90px rgba(91, 44, 17, 0.45),
+    inset 0 0 20px rgba(75, 35, 15, 0.35);
+}
+
+/* Mancha e textura nas bordas do pergaminho */
+.fundo-caminhada::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at top left,
+      rgba(83, 38, 17, 0.3),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at bottom right,
+      rgba(83, 38, 17, 0.3),
+      transparent 35%
+    );
+  pointer-events: none;
+}
+
+/* ========================================
+   PEGADAS MÁGICAS
+======================================== */
+
+.pegada {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  font-size: clamp(25px, 5vw, 42px);
+  line-height: 1;
+  color: #562015;
+  opacity: 0;
+  filter: sepia(1) saturate(1.8) brightness(0.65);
+  transform-origin: center;
+  animation: aparecerPegada 2.8s ease-in-out infinite;
+}
+
+.pegada-1 {
+  left: 43%;
+  bottom: 8%;
+  transform: rotate(-25deg);
+  animation-delay: 0s;
+}
+
+.pegada-2 {
+  left: 54%;
+  bottom: 17%;
+  transform: rotate(22deg);
+  animation-delay: 0.25s;
+}
+
+.pegada-3 {
+  left: 42%;
+  bottom: 27%;
+  transform: rotate(-25deg);
+  animation-delay: 0.5s;
+}
+
+.pegada-4 {
+  left: 55%;
+  bottom: 37%;
+  transform: rotate(22deg);
+  animation-delay: 0.75s;
+}
+
+.pegada-5 {
+  left: 43%;
+  bottom: 47%;
+  transform: rotate(-25deg);
+  animation-delay: 1s;
+}
+
+.pegada-6 {
+  left: 55%;
+  bottom: 57%;
+  transform: rotate(22deg);
+  animation-delay: 1.25s;
+}
+
+.pegada-7 {
+  left: 43%;
+  bottom: 67%;
+  transform: rotate(-25deg);
+  animation-delay: 1.5s;
+}
+
+.pegada-8 {
+  left: 54%;
+  bottom: 77%;
+  transform: rotate(22deg);
+  animation-delay: 1.75s;
+}
+
+@keyframes aparecerPegada {
+  0%, 100% {
+    opacity: 0;
+    filter: sepia(1) saturate(1.8) brightness(0.65);
+  }
+
+  25%, 65% {
+    opacity: 0.78;
+    filter: sepia(1) saturate(1.8) brightness(0.55);
+  }
+}
+
+/* ========================================
+   PORTAS DO MAPA
+   NÃO ALTERAR O SENTIDO DOS GIROS
+======================================== */
+
 .capa-animada {
   position: relative;
+  z-index: 2;
   width: min(
     440px,
     calc(100vw - 32px),
@@ -479,8 +634,7 @@ button {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 
-/* PORTA ESQUERDA:
-   Dobradiça na borda externa esquerda (left center), abre para fora (-95deg) */
+/* PORTA ESQUERDA: abre para fora */
 .painel-esquerdo {
   left: 0;
   transform-origin: left center;
@@ -488,8 +642,7 @@ button {
   background-position: left center;
 }
 
-/* PORTA DIREITA:
-   Dobradiça na borda externa direita (right center), abre para fora (+95deg) */
+/* PORTA DIREITA: abre para fora */
 .painel-direito {
   right: 0;
   transform-origin: right center;
@@ -497,7 +650,7 @@ button {
   background-position: right center;
 }
 
-/* ABERTURA (Como porta de guarda-roupa abrindo para fora) */
+/* ABERTURA */
 .animacao-abertura.abrindo .painel-esquerdo {
   animation: abrirEsquerda 3.2s cubic-bezier(0.45, 0, 0.2, 1) forwards;
 }
@@ -510,6 +663,7 @@ button {
   from {
     transform: rotateY(0deg);
   }
+
   to {
     transform: rotateY(-95deg);
   }
@@ -519,12 +673,13 @@ button {
   from {
     transform: rotateY(0deg);
   }
+
   to {
     transform: rotateY(95deg);
   }
 }
 
-/* FECHAMENTO (Voltando de fora para o centro) */
+/* FECHAMENTO */
 .animacao-abertura.estado-aberto .painel-esquerdo {
   transform: rotateY(-95deg);
 }
@@ -545,6 +700,7 @@ button {
   from {
     transform: rotateY(-95deg);
   }
+
   to {
     transform: rotateY(0deg);
   }
@@ -554,93 +710,128 @@ button {
   from {
     transform: rotateY(95deg);
   }
+
   to {
     transform: rotateY(0deg);
   }
 }
 
 /* ========================================
-RESPONSIVIDADE
+   RESPONSIVIDADE
 ======================================== */
+
 @media (max-width: 650px) {
-.abertura {
-padding: 15px 10px;
+  .abertura {
+    padding: 15px 10px;
+  }
+
+  .capa-inicial {
+    width: min(
+      440px,
+      calc(100vw - 32px),
+      calc((100svh - 120px) * 2 / 3)
+    );
+    gap: 18px;
+  }
+
+  .convite-principal {
+    padding: 8px 5px 25px;
+  }
+
+  .pergaminho {
+    border-width: 4px;
+  }
+
+  .cabecalho-convite {
+    padding: 22% 6% 8%;
+  }
+
+  .identificacao {
+    margin-bottom: 4%;
+  }
+
+  .simbolo-reliquias {
+    width: 10%;
+    min-width: 48px;
+    margin: 1% auto 5%;
+  }
+
+  .divisor-decorativo {
+    margin: 5% 0;
+  }
+
+  .imagem-nome {
+    width: 84%;
+    max-height: 105px;
+  }
+
+  .corpo-mapa {
+    padding: 12px 5% 22px;
+  }
+
+  .mensagem-central {
+    margin-bottom: 8px;
+    padding: 10px 8px;
+  }
+
+  .detalhe {
+    padding: 16px 8px;
+  }
+
+  .dress-code {
+    margin-top: 8px;
+    margin-bottom: 8px;
+    padding: 12px 10px;
+  }
+
+  .rodape-convite {
+    margin-top: 5px;
+    padding-top: 8px;
+  }
 }
-.capa-inicial {
-width: min(
-440px,
-calc(100vw - 32px),
-calc((100svh - 120px) * 2 / 3)
-);
-gap: 18px;
-}
-.convite-principal {
-padding: 8px 5px 25px;
-}
-.pergaminho {
-border-width: 4px;
-}
-.cabecalho-convite {
-padding-top: 42%;
-}
-.identificacao {
-margin-bottom: 7px;
-}
-.divisor-decorativo {
-margin: 8px 0;
-}
-.imagem-nome {
-width: 68%;
-max-height: 85px;
-}
-.corpo-mapa {
-padding: 12px 5% 22px;
-}
-.mensagem-central {
-margin-bottom: 8px;
-padding: 10px 8px;
-}
-.detalhe {
-padding: 16px 8px;
-}
-.dress-code {
-margin-top: 8px;
-margin-bottom: 8px;
-padding: 12px 10px;
-}
-.rodape-convite {
-margin-top: 5px;
-padding-top: 8px;
-}
-}
+
 @media (max-width: 380px) {
-.botao-magico {
-padding: 11px 20px;
-font-size: 0.78rem;
+  .botao-magico {
+    padding: 11px 20px;
+    font-size: 0.78rem;
+  }
+
+  .cabecalho-convite h1 {
+    font-size: 1.3rem;
+  }
+
+  .idade {
+    margin-bottom: 3%;
+  }
+
+  .imagem-nome {
+    width: 88%;
+  }
+
+  .dress-code p {
+    font-size: 0.9rem;
+  }
+
+  .pegada {
+    font-size: 24px;
+  }
 }
-.cabecalho-convite h1 {
-font-size: 1.3rem;
-}
-.idade {
-margin-bottom: 7px;
-}
-.imagem-nome {
-width: 72%;
-}
-.dress-code p {
-font-size: 0.9rem;
-}
-}
+
 /* ========================================
-ACESSIBILIDADE
+   ACESSIBILIDADE
 ======================================== */
+
 @media (prefers-reduced-motion: reduce) {
-*,
-*::before,
-*::after {
-scroll-behavior: auto !important;
-animation-duration: 0.01ms !important;
-animation-iteration-count: 1 !important;
-transition-duration: 0.01ms !important;
-}
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .pegada {
+    display: none;
+  }
 }
