@@ -21,21 +21,62 @@
       <button id="abrir-mapa">Revelar o mapa</button>
     </section>
 
-    <section id="mapa" hidden>
-      <h1>O Mapa do Maroto</h1>
-      <p>Toque nos pontos do mapa para descobrir os segredos.</p>
+    
+<section id="mapa" hidden>
+  <header class="titulo-mapa">
+    <p>Propriedade de Natasha Agostini</p>
+    <h1>O Mapa do Maroto</h1>
+    <p>Os segredos desta noite estão escondidos aqui...</p>
+  </header>
 
-      <nav id="pontos-mapa">
-        <button data-info="aniversario">Aniversário</button>
-        <button data-info="data">Data</button>
-        <button data-info="local">Local</button>
-        <button data-info="rsvp">Confirmação</button>
-      </nav>
+  <div class="mapa-desenho">
 
-      <div id="informacoes">
-        <p>Malfeito, feito!</p>
-      </div>
-    </section>
+    <svg class="caminhos" viewBox="0 0 700 500"
+         preserveAspectRatio="none">
+      <path d="M40 80 L180 80 L180 190 L350 190
+               L350 80 L600 80 L600 300 L470 300
+               L470 420 L250 420 L250 300 L40 300 Z"/>
+
+      <path d="M180 80 L180 30 M350 190 L350 300
+               M470 300 L600 300 M250 420 L250 470"/>
+
+      <path d="M40 190 L100 190 L100 300
+               M470 80 L470 190 L600 190"/>
+    </svg>
+
+    <div class="sala sala1">Salão Principal</div>
+    <div class="sala sala2">Biblioteca</div>
+    <div class="sala sala3">Torre Norte</div>
+    <div class="sala sala4">Jardim Secreto</div>
+
+    <button class="ponto ponto1" data-info="aniversario">
+      ✦ Aniversário
+    </button>
+
+    <button class="ponto ponto2" data-info="data">
+      ✦ Data
+    </button>
+
+    <button class="ponto ponto3" data-info="local">
+      ✦ Local
+    </button>
+
+    <button class="ponto ponto4" data-info="rsvp">
+      ✦ Confirmação
+    </button>
+
+  </div>
+
+  <div id="informacoes">
+    <p>Toque em um ponto para revelar seus segredos.</p>
+  </div>
+
+  <footer class="rodape-mapa">
+    <p>Juro solenemente não fazer nada de bom.</p>
+    <p>Malfeito, feito!</p>
+  </footer>
+</section>
+
   </main>
 
   <script src="script.js"></script>
