@@ -4,24 +4,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#211a16">
+  <meta name="theme-color" content="#211813">
 
   <title>Natasha | 24 anos</title>
   <meta name="description" content="Você está convidado para uma noite mágica.">
 
   <link rel="stylesheet" href="style.css?v=10">
-  <script src="script.js?v=7" defer></script>
+  <script src="script.js?v=10" defer></script>
 </head>
 
 <body>
+
   <main id="convite">
 
     <!-- CAPA FECHADA -->
     <section id="abertura" class="tela abertura">
       <div class="capa-inicial">
+
         <img
           src="Mapa-fechado.png"
-          alt="Mapa do Maroto fechado, com lacre de Hogwarts"
+          alt="Mapa do Maroto fechado"
           class="imagem-capa"
         >
 
@@ -29,10 +31,10 @@
           id="abrir-mapa"
           class="botao-magico"
           type="button"
-          aria-label="Abrir o Mapa do Maroto"
         >
-          Juro solenemente não fazer nada de bom
+          Revelar o mapa
         </button>
+
       </div>
     </section>
 
@@ -48,6 +50,7 @@
 
         <!-- PRIMEIRA PÁGINA -->
         <header class="cabecalho-ilustrado">
+
           <div class="cabecalho-convite">
 
             <p class="identificacao">
@@ -60,25 +63,34 @@
               ✦ ───────── ✦
             </div>
 
-            <p class="apresentacao">Para celebrar os</p>
+            <p class="apresentacao">
+              Para celebrar os
+            </p>
 
             <h2 class="idade">24 anos de</h2>
 
-            <div class="faixa-nome">
-              <span>Natasha Agostini</span>
-            </div>
+            <!-- BANDEIRA COM O NOME -->
+            <img
+              src="nome.png"
+              alt="Natasha Agostini"
+              class="imagem-nome"
+            >
 
           </div>
         </header>
 
+        <!-- CONTINUAÇÃO DO MAPA -->
         <div class="corpo-mapa">
 
-          <!-- SEGUNDA PÁGINA: INFORMAÇÕES -->
           <div class="mensagem-central">
             <p>Uma jornada especial nos aguarda</p>
           </div>
 
-          <section class="detalhes-festa" aria-label="Informações da festa">
+          <!-- INFORMAÇÕES DA FESTA -->
+          <section
+            class="detalhes-festa"
+            aria-label="Informações da festa"
+          >
 
             <article class="detalhe">
               <span class="simbolo" aria-hidden="true">✧</span>
@@ -118,14 +130,19 @@
 
           </section>
 
-          <!-- TERCEIRA PÁGINA: DRESS CODE -->
-          <section class="dress-code" aria-label="Código de vestimenta">
+          <!-- DRESS CODE -->
+          <section
+            class="dress-code"
+            aria-label="Código de vestimenta"
+          >
 
             <div class="ornamento" aria-hidden="true">
               ✦ ─────── ✧ ─────── ✦
             </div>
 
-            <span class="simbolo-dress-code" aria-hidden="true">♜</span>
+            <span class="simbolo-dress-code" aria-hidden="true">
+              ♜
+            </span>
 
             <h3>Dress code: Sua casa em Hogwarts!</h3>
 
@@ -143,7 +160,7 @@
               Toda bruxa e todo bruxo tem uma casa para representar!
             </p>
 
-            <div class="ornamento ornamento-final" aria-hidden="true">
+            <div class="ornamento" aria-hidden="true">
               ❧ ─────── ✦ ─────── ❧
             </div>
 
@@ -174,17 +191,32 @@
         </div>
       </div>
 
-      <!-- CAPA ANIMADA -->
-      <div class="dobras-mapa" aria-hidden="true">
-        <div class="painel-mapa painel-esquerdo"></div>
-        <div class="painel-mapa painel-direito"></div>
-      </div>
-
     </section>
 
-    <!-- MÚSICA: COMEÇA AO ABRIR O MAPA -->
-    <audio id="musica" src="Harry%20Potter.mp3" loop preload="auto"></audio>
+    <!-- CAMADA DA ANIMAÇÃO DA CAPA -->
+    <div
+      id="animacao-abertura"
+      class="animacao-abertura"
+      aria-hidden="true"
+      hidden
+    >
+      <div class="capa-animada">
+
+        <div class="painel-mapa painel-esquerdo"></div>
+        <div class="painel-mapa painel-direito"></div>
+
+      </div>
+    </div>
 
   </main>
+
+  <!-- MÚSICA: começa ao clicar em Revelar o mapa -->
+  <audio
+    id="trilha-sonora"
+    src="Harry Potter.mp3"
+    preload="auto"
+    loop
+  ></audio>
+
 </body>
 </html>
