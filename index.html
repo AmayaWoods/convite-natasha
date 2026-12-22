@@ -4,9 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#241b16">
+  <meta name="theme-color" content="#211a16">
 
   <title>Natasha | 24 anos</title>
+
+  <meta name="description" content="Você está convidado para uma noite mágica.">
 
   <link rel="stylesheet" href="style.css">
 </head>
@@ -14,71 +16,146 @@
 <body>
 
   <main id="convite">
-    <section id="abertura">
-      <p>Juro solenemente não fazer nada de bom.</p>
-      <h1>O Mapa do Maroto</h1>
-      <p>Uma comemoração está prestes a acontecer...</p>
-      <button id="abrir-mapa">Revelar o mapa</button>
+
+    <!-- TELA DE ABERTURA -->
+    <section id="abertura" class="tela abertura">
+
+      <div class="conteudo-abertura">
+        <p class="frase-abertura">
+          Juro solenemente não fazer nada de bom.
+        </p>
+
+        <button
+          id="abrir-mapa"
+          class="botao-magico"
+          type="button"
+          aria-label="Abrir o Mapa do Maroto"
+        >
+          <span>Revelar o mapa</span>
+        </button>
+
+        <p class="instrucao">
+          Toque para descobrir o que está escondido...
+        </p>
+      </div>
+
     </section>
 
-    
-<section id="mapa" hidden>
-  <header class="titulo-mapa">
-    <p>Propriedade de Natasha Agostini</p>
-    <h1>O Mapa do Maroto</h1>
-    <p>Os segredos desta noite estão escondidos aqui...</p>
-  </header>
 
-  <div class="mapa-desenho">
+    <!-- ANIMAÇÃO DAS PEGADAS -->
+    <section
+      id="transicao"
+      class="tela transicao"
+      hidden
+      aria-label="O mapa está sendo revelado"
+    >
 
-    <svg class="caminhos" viewBox="0 0 700 500"
-         preserveAspectRatio="none">
-      <path d="M40 80 L180 80 L180 190 L350 190
-               L350 80 L600 80 L600 300 L470 300
-               L470 420 L250 420 L250 300 L40 300 Z"/>
+      <div class="pergaminho-transicao">
+        <p>Localizando uma nova aventura...</p>
 
-      <path d="M180 80 L180 30 M350 190 L350 300
-               M470 300 L600 300 M250 420 L250 470"/>
+        <div class="trilha-pegadas" aria-hidden="true">
+          <span>👣</span>
+          <span>👣</span>
+          <span>👣</span>
+          <span>👣</span>
+          <span>👣</span>
+        </div>
+      </div>
 
-      <path d="M40 190 L100 190 L100 300
-               M470 80 L470 190 L600 190"/>
-    </svg>
+    </section>
 
-    <div class="sala sala1">Salão Principal</div>
-    <div class="sala sala2">Biblioteca</div>
-    <div class="sala sala3">Torre Norte</div>
-    <div class="sala sala4">Jardim Secreto</div>
 
-    <button class="ponto ponto1" data-info="aniversario">
-      ✦ Aniversário
-    </button>
+    <!-- CONVITE PRINCIPAL -->
+    <section id="mapa" class="tela convite-principal" hidden>
 
-    <button class="ponto ponto2" data-info="data">
-      ✦ Data
-    </button>
+      <div class="pergaminho">
 
-    <button class="ponto ponto3" data-info="local">
-      ✦ Local
-    </button>
+        <header class="cabecalho-convite">
+          <p class="identificacao">Uma mensagem especial foi encontrada...</p>
 
-    <button class="ponto ponto4" data-info="rsvp">
-      ✦ Confirmação
-    </button>
+          <h1>Você está convidado!</h1>
 
-  </div>
+          <div class="divisor-decorativo">
+            ✦ ───────── ✦
+          </div>
 
-  <div id="informacoes">
-    <p>Toque em um ponto para revelar seus segredos.</p>
-  </div>
+          <p class="apresentacao">Para celebrar os</p>
 
-  <footer class="rodape-mapa">
-    <p>Juro solenemente não fazer nada de bom.</p>
-    <p>Malfeito, feito!</p>
-  </footer>
-</section>
+          <h2 class="idade">24 anos de</h2>
+
+          <h2 class="nome-aniversariante">
+            Natasha Agostini
+          </h2>
+        </header>
+
+
+        <div class="ilustracao-mapa" aria-hidden="true">
+          <p>✦ Uma jornada especial nos aguarda ✦</p>
+        </div>
+
+
+        <section class="detalhes-festa">
+
+          <div class="detalhe">
+            <span class="simbolo">✦</span>
+            <h3>Data</h3>
+            <p>23 de fevereiro de 2027</p>
+          </div>
+
+          <div class="detalhe">
+            <span class="simbolo">✦</span>
+            <h3>Horário</h3>
+            <p>A confirmar...</p>
+          </div>
+
+          <div class="detalhe">
+            <span class="simbolo">✦</span>
+            <h3>Local</h3>
+            <p>Associação Atlética da Mueller</p>
+            <p>Rua Blumenau, 255</p>
+            <p>Centro — Timbó, SC</p>
+
+            <a
+              class="link-localizacao"
+              href="https://www.google.com/maps/search/?api=1&query=Rua+Blumenau+255+Timb%C3%B3+SC"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Encontrar no mapa
+            </a>
+          </div>
+
+        </section>
+
+
+        <footer class="rodape-convite">
+
+          <p>
+            Prepare-se para uma noite de magia,
+            amizade e boas histórias.
+          </p>
+
+          <p class="frase-final">
+            Esperamos você!
+          </p>
+
+          <button
+            id="fechar-mapa"
+            class="botao-fechar"
+            type="button"
+          >
+            Malfeito, feito!
+          </button>
+
+        </footer>
+
+      </div>
+
+    </section>
 
   </main>
 
   <script src="script.js"></script>
+
 </body>
 </html>
