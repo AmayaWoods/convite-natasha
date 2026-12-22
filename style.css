@@ -228,16 +228,15 @@ button {
     0 0 40px #000b;
 }
 
-/* PRIMEIRA IMAGEM — MAPA DO CABEÇALHO */
+/* CABEÇALHO ILUSTRADO */
 
 .cabecalho-ilustrado {
   width: 100%;
   aspect-ratio: 2 / 3;
-  min-height: 0;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  padding: 5%;
+  padding: 8% 7% 4%;
   background-color: #d9b77f;
   background-image: url("mapa-fundo.png");
   background-position: center top;
@@ -245,15 +244,17 @@ button {
   background-repeat: no-repeat;
 }
 
-/* CARTÃO DO TÍTULO */
+/* TEXTO INTEGRADO AO MAPA */
 
 .cabecalho-convite {
   width: 100%;
-  padding: clamp(18px, 4vw, 35px);
+  padding: 20px 10px;
   text-align: center;
-  background: #f2dfb5df;
-  border: 1px solid #80613b99;
-  box-shadow: 0 3px 12px #68492933;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: #452719;
+  text-shadow: 0 1px 1px #f4dfb5aa;
 }
 
 .identificacao {
@@ -263,7 +264,7 @@ button {
   letter-spacing: 1px;
 }
 
-h1 {
+.cabecalho-convite h1 {
   margin: 18px 0;
   font-size: clamp(2rem, 6vw, 4rem);
   line-height: 1.1;
@@ -288,6 +289,8 @@ h1 {
   font-weight: normal;
 }
 
+/* FAIXA COM O NOME */
+
 .nome-aniversariante {
   display: inline-block;
   margin: 15px 0 5px;
@@ -299,10 +302,11 @@ h1 {
   font-size: clamp(1.8rem, 5vw, 3.3rem);
   font-style: italic;
   font-weight: normal;
+  text-shadow: none;
   box-shadow: 0 4px 8px #4a281e66;
 }
 
-/* SEGUNDA IMAGEM — CONTINUAÇÃO DO PERGAMINHO */
+/* CONTINUAÇÃO DO MAPA */
 
 .corpo-mapa {
   position: relative;
@@ -465,15 +469,23 @@ h1 {
 
   .cabecalho-ilustrado {
     aspect-ratio: 2 / 3;
-    padding: 4%;
+    padding: 5% 4%;
   }
 
   .cabecalho-convite {
-    padding: 16px 12px;
+    padding: 15px 8px;
   }
 
-  h1 {
+  .identificacao {
+    font-size: 0.85rem;
+  }
+
+  .cabecalho-convite h1 {
     letter-spacing: 1px;
+  }
+
+  .idade {
+    font-size: 1.65rem;
   }
 
   .nome-aniversariante {
