@@ -9,15 +9,17 @@
   <title>Natasha | 24 anos</title>
   <meta name="description" content="Você está convidado para uma noite mágica.">
 
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
+  <script src="script.js?v=4" defer></script>
 </head>
 
 <body>
   <main id="convite">
 
-    <!-- TELA DE ABERTURA -->
-    <section id="abertura" class="tela abertura">
+    <!-- TELA INICIAL: MAPA FECHADO -->
+    <section id="abertura" class="tela abertura ativa">
       <div class="conteudo-abertura">
+
         <p class="frase-abertura">
           Juro solenemente não fazer nada de bom.
         </p>
@@ -28,91 +30,109 @@
           type="button"
           aria-label="Abrir o Mapa do Maroto"
         >
-          <span>Revelar o mapa</span>
+          Revelar o mapa
         </button>
 
         <p class="instrucao">
           Toque para descobrir o que está escondido...
         </p>
+
       </div>
     </section>
 
-    <!-- ANIMAÇÃO DAS PEGADAS -->
+    <!-- MAPA ABERTO -->
     <section
-      id="transicao"
-      class="tela transicao"
+      id="mapa"
+      class="tela convite-principal"
       hidden
-      aria-label="O mapa está sendo revelado"
+      aria-label="Convite de aniversário de Natasha"
     >
-      <div class="pergaminho-transicao">
-        <p>Localizando uma nova aventura...</p>
 
-        <div class="trilha-pegadas" aria-hidden="true">
-          <span>👣</span>
-          <span>👣</span>
-          <span>👣</span>
-          <span>👣</span>
-          <span>👣</span>
-        </div>
+      <!-- CAMADA ANIMADA DO MAPA FECHADO -->
+      <div class="mapa-fechado-camada" aria-hidden="true">
+        <img
+          src="Mapa-fechado.png"
+          alt=""
+          class="imagem-mapa-fechado"
+        >
       </div>
-    </section>
 
-    <!-- CONVITE PRINCIPAL -->
-    <section id="mapa" class="tela convite-principal" hidden>
+      <!-- PEGADAS QUE PERCORREM O MAPA -->
+      <div class="pegadas-mapa" aria-hidden="true">
+        <span>👣</span>
+        <span>👣</span>
+        <span>👣</span>
+        <span>👣</span>
+        <span>👣</span>
+        <span>👣</span>
+        <span>👣</span>
+        <span>👣</span>
+      </div>
 
       <div class="pergaminho">
 
-        <!-- PRIMEIRA ILUSTRAÇÃO: CABEÇALHO -->
+        <!-- CABEÇALHO ILUSTRADO -->
         <div class="cabecalho-ilustrado">
           <header class="cabecalho-convite">
+
             <p class="identificacao">
-              Uma mensagem especial foi encontrada...
+              Uma mensagem especial...
             </p>
 
             <h1>Você está convidado!</h1>
 
-            <div class="divisor-decorativo">
+            <div class="divisor-decorativo" aria-hidden="true">
               ✦ ───────── ✦
             </div>
 
-            <p class="apresentacao">Para celebrar os</p>
+            <p class="apresentacao">
+              Para celebrar os
+            </p>
 
             <h2 class="idade">24 anos de</h2>
 
-            <h2 class="nome-aniversariante">
-              Natasha Agostini
-            </h2>
+            <div class="faixa-nome">
+              <span>Natasha Agostini</span>
+            </div>
+
           </header>
         </div>
 
-        <!-- SEGUNDA ILUSTRAÇÃO: CONTINUAÇÃO -->
+        <!-- CONTINUAÇÃO DO MAPA -->
         <div class="corpo-mapa">
 
-          <div class="ilustracao-mapa" aria-hidden="true">
+          <div class="ilustracao-mapa">
             <p>✦ Uma jornada especial nos aguarda ✦</p>
           </div>
 
           <!-- INFORMAÇÕES DA FESTA -->
-          <section class="detalhes-festa">
+          <section class="detalhes-festa" aria-label="Informações da festa">
 
             <div class="detalhe">
-              <span class="simbolo">✦</span>
+              <span class="simbolo" aria-hidden="true">✧</span>
               <h3>Data</h3>
               <p>23 de fevereiro de 2027</p>
             </div>
 
             <div class="detalhe">
-              <span class="simbolo">✦</span>
+              <span class="simbolo" aria-hidden="true">✧</span>
               <h3>Horário</h3>
-              <p>A confirmar...</p>
+              <p>19h</p>
             </div>
 
-            <div class="detalhe">
-              <span class="simbolo">✦</span>
+            <div class="detalhe detalhe-local">
+              <span class="simbolo" aria-hidden="true">✧</span>
               <h3>Local</h3>
-              <p>Associação Atlética da Mueller</p>
-              <p>345, R. Blumenau, 255</p>
-              <p>Centro, Timbó - SC, 89120-000</p>
+
+              <p class="nome-local">
+                Associação Atlética da Mueller
+              </p>
+
+              <p>
+                345, R. Blumenau, 255<br>
+                Centro, Timbó - SC<br>
+                89120-000
+              </p>
 
               <a
                 class="link-localizacao"
@@ -120,14 +140,46 @@
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Encontrar no mapa
+                Encontrar no mapa ↗
               </a>
             </div>
 
           </section>
 
+          <!-- DRESS CODE -->
+          <section class="dress-code" aria-label="Código de vestimenta">
+
+            <div class="ornamento-dress-code" aria-hidden="true">
+              ✦ ───── ✧ ───── ✦
+            </div>
+
+            <span class="simbolo" aria-hidden="true">♜</span>
+
+            <h3>Dress code: Sua casa em Hogwarts!</h3>
+
+            <p>
+              Venha com uma peça preta por baixo ou seu uniforme
+              de Hogwarts e não esqueça de incluir algum detalhe
+              que represente sua casa!
+            </p>
+
+            <p class="casas-hogwarts">
+              Grifinória · Sonserina · Corvinal · Lufa-Lufa
+            </p>
+
+            <p class="frase-dress-code">
+              Toda bruxa e todo bruxo tem uma casa para representar!
+            </p>
+
+          </section>
+
           <!-- RODAPÉ -->
           <footer class="rodape-convite">
+
+            <div class="ornamento-rodape" aria-hidden="true">
+              ❧ ───── ✦ ───── ❧
+            </div>
+
             <p>
               Prepare-se para uma noite de magia,
               amizade e boas histórias.
@@ -144,13 +196,13 @@
             >
               Malfeito, feito!
             </button>
+
           </footer>
 
         </div>
       </div>
     </section>
-  </main>
 
-  <script src="script.js?v=3" defer></script>
+  </main>
 </body>
 </html>
