@@ -48,13 +48,22 @@ button {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 22px 16px;
+  padding: 20px 16px;
   background:
-    radial-gradient(ellipse at center, #493426, #211813 72%, #120e0c);
+    radial-gradient(
+      ellipse at center,
+      #493426,
+      #211813 72%,
+      #120e0c
+    );
 }
 
 .capa-inicial {
-  width: min(100%, 440px);
+  width: min(
+    440px,
+    calc(100vw - 32px),
+    calc((100svh - 130px) * 2 / 3)
+  );
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -65,21 +74,20 @@ button {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 72vh;
+  aspect-ratio: 2 / 3;
   object-fit: contain;
   filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.55));
 }
 
 .botao-magico {
-  max-width: 100%;
-  padding: 13px 22px;
+  padding: 13px 28px;
   border: 1px solid #c5a16a;
   border-radius: 3px;
   background: linear-gradient(145deg, #762d27, #4b1918);
   color: #f2dfbd;
-  font-size: clamp(0.75rem, 2.8vw, 0.9rem);
-  letter-spacing: 1px;
-  text-align: center;
+  font-size: 0.88rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
   box-shadow: 0 5px 14px rgba(0, 0, 0, 0.4);
   transition: transform 0.2s, filter 0.2s;
 }
@@ -109,7 +117,12 @@ button {
   align-items: flex-start;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at center, #493426, #211813 75%, #120e0c);
+    radial-gradient(
+      ellipse at center,
+      #493426,
+      #211813 75%,
+      #120e0c
+    );
 }
 
 .pergaminho {
@@ -132,7 +145,7 @@ button {
   aspect-ratio: 2 / 3;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   background-image: url("mapa-fundo.png");
   background-size: 100% 100%;
   background-position: center top;
@@ -141,27 +154,27 @@ button {
 
 .cabecalho-convite {
   width: 100%;
-  padding: 31% 8% 8%;
+  padding: 42% 7% 8%;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   color: #452719;
-  text-shadow: 0 1px 2px rgba(255, 235, 196, 0.55);
+  text-shadow: 0 1px 2px rgba(255, 235, 196, 0.65);
 }
 
 .identificacao {
-  max-width: 82%;
-  margin: 0 0 10px;
-  font-size: clamp(0.8rem, 2vw, 1.05rem);
+  max-width: 85%;
+  margin: 0 0 9px;
+  font-size: clamp(0.78rem, 2vw, 1.05rem);
   letter-spacing: 1px;
   font-style: italic;
 }
 
 .cabecalho-convite h1 {
-  max-width: 88%;
+  max-width: 95%;
   margin: 0;
-  font-size: clamp(1.45rem, 4.5vw, 3rem);
+  font-size: clamp(1.4rem, 4.7vw, 3.1rem);
   line-height: 1.15;
   text-transform: uppercase;
 }
@@ -174,78 +187,29 @@ button {
 }
 
 .apresentacao {
-  margin: 7px 0 0;
+  margin: 5px 0 0;
   font-size: clamp(0.9rem, 2vw, 1.2rem);
   font-style: italic;
 }
 
 .idade {
-  margin: 5px 0 12px;
-  font-size: clamp(1.25rem, 3.5vw, 2rem);
+  margin: 4px 0 10px;
+  font-size: clamp(1.2rem, 3.5vw, 2rem);
   font-weight: normal;
   font-style: italic;
 }
 
 /* ========================================
-   ESTANDARTE COM O NOME
+   BANDEIRA COM O NOME
 ======================================== */
 
-.faixa-nome {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  max-width: 90%;
-  min-width: 58%;
-  min-height: 58px;
-  padding: 12px 25px;
-  margin-top: 3px;
-  color: #f5e4c6;
-  background:
-    linear-gradient(
-      180deg,
-      #873b32 0%,
-      #70251d 48%,
-      #521914 100%
-    );
-  border-top: 2px solid #c3a16b;
-  border-bottom: 2px solid #c3a16b;
-  box-shadow: 0 5px 9px rgba(49, 23, 13, 0.3);
-  font-size: clamp(1.05rem, 3.5vw, 1.9rem);
-  font-style: italic;
-  text-align: center;
-}
-
-.faixa-nome::before,
-.faixa-nome::after {
-  content: "";
-  position: absolute;
-  top: 7px;
-  z-index: -1;
-  width: 25px;
-  height: calc(100% - 14px);
-  background: #4b1713;
-}
-
-.faixa-nome::before {
-  left: -13px;
-  clip-path: polygon(
-    0 0, 100% 0, 72% 50%,
-    100% 100%, 0 100%, 25% 50%
-  );
-}
-
-.faixa-nome::after {
-  right: -13px;
-  clip-path: polygon(
-    0 0, 100% 0, 75% 50%,
-    100% 100%, 0 100%, 30% 50%
-  );
-}
-
-.faixa-nome span {
-  position: relative;
-  z-index: 1;
+.imagem-nome {
+  display: block;
+  width: min(65%, 310px);
+  max-height: 110px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 5px rgba(49, 23, 13, 0.3));
 }
 
 /* ========================================
@@ -254,7 +218,7 @@ button {
 
 .corpo-mapa {
   position: relative;
-  padding: 20px 7% 30px;
+  padding: 18px 7% 28px;
   background-image: url("mapa-continuacao.png");
   background-size: 100% auto;
   background-position: center top;
@@ -266,9 +230,8 @@ button {
 ======================================== */
 
 .mensagem-central {
-  width: 82%;
   max-width: 560px;
-  margin: 0 auto 15px;
+  margin: 0 auto 12px;
   padding: 12px 8px;
   text-align: center;
   color: #563321;
@@ -276,9 +239,9 @@ button {
 
 .mensagem-central p {
   margin: 0;
-  font-size: clamp(0.9rem, 2.7vw, 1.35rem);
+  font-size: clamp(0.95rem, 2.8vw, 1.35rem);
   font-style: italic;
-  line-height: 1.45;
+  line-height: 1.4;
   text-shadow: 0 1px 2px #f5dfb7;
 }
 
@@ -297,10 +260,10 @@ button {
 
 .detalhe {
   width: 100%;
-  padding: 20px 12px;
+  padding: 18px 12px;
   text-align: center;
   color: #4b3020;
-  border-bottom: 1px solid rgba(92, 54, 30, 0.35);
+  border-bottom: 1px solid rgba(92, 54, 30, 0.3);
 }
 
 .detalhe:last-child {
@@ -325,7 +288,7 @@ button {
 .detalhe p {
   margin: 6px 0;
   font-size: clamp(0.95rem, 2.5vw, 1.08rem);
-  line-height: 1.55;
+  line-height: 1.5;
   text-shadow: 0 1px 2px #f5dfb7;
 }
 
@@ -339,8 +302,8 @@ button {
 
 .link-localizacao {
   display: inline-block;
-  margin-top: 12px;
-  padding: 8px 3px;
+  margin-top: 10px;
+  padding: 7px 3px;
   color: #742b22;
   border-bottom: 1px solid rgba(116, 43, 34, 0.7);
   text-decoration: none;
@@ -360,17 +323,16 @@ button {
 .dress-code {
   width: 100%;
   max-width: 650px;
-  margin: 12px auto 18px;
-  padding: 17px 10px;
+  margin: 12px auto 16px;
+  padding: 15px 12px;
   text-align: center;
   color: #4b3020;
   background: transparent;
   border: 0;
-  box-shadow: none;
 }
 
 .ornamento {
-  margin: 5px 0 13px;
+  margin: 5px 0 12px;
   color: #762d27;
   font-size: 0.95rem;
   letter-spacing: 2px;
@@ -384,21 +346,20 @@ button {
 }
 
 .dress-code h3 {
-  width: 88%;
   max-width: 500px;
-  margin: 8px auto 13px;
+  margin: 8px auto 12px;
   color: #70251d;
-  font-size: clamp(1.05rem, 3.4vw, 1.45rem);
+  font-size: clamp(1.05rem, 3.5vw, 1.5rem);
   line-height: 1.3;
   font-weight: normal;
   font-style: italic;
 }
 
 .dress-code p {
-  max-width: 500px;
-  margin: 10px auto;
-  font-size: clamp(0.9rem, 2.35vw, 1.05rem);
-  line-height: 1.55;
+  max-width: 520px;
+  margin: 9px auto;
+  font-size: clamp(0.92rem, 2.4vw, 1.08rem);
+  line-height: 1.5;
   text-shadow: 0 1px 2px #f5dfb7;
 }
 
@@ -409,12 +370,8 @@ button {
 }
 
 .frase-dress-code {
-  margin-top: 13px !important;
+  margin-top: 12px !important;
   font-style: italic;
-}
-
-.ornamento-final {
-  margin-top: 16px;
 }
 
 /* ========================================
@@ -423,18 +380,17 @@ button {
 
 .rodape-convite {
   max-width: 600px;
-  margin: 0 auto;
-  padding: 8px 12px 16px;
+  margin: 8px auto 0;
+  padding: 12px 12px 8px;
   text-align: center;
   color: #4b3020;
-  background: transparent;
 }
 
 .rodape-convite > p {
-  max-width: 480px;
+  max-width: 500px;
   margin: 8px auto;
-  font-size: clamp(0.9rem, 2.4vw, 1.05rem);
-  line-height: 1.5;
+  font-size: clamp(0.92rem, 2.4vw, 1.08rem);
+  line-height: 1.45;
   font-style: italic;
   text-shadow: 0 1px 2px #f5dfb7;
 }
@@ -442,7 +398,7 @@ button {
 .rodape-convite .frase-final {
   margin-top: 10px;
   color: #70251d;
-  font-size: clamp(1.25rem, 3.4vw, 1.7rem);
+  font-size: clamp(1.25rem, 3.5vw, 1.75rem);
   font-weight: bold;
 }
 
@@ -470,134 +426,145 @@ button {
 }
 
 /* ========================================
-   ANIMAÇÃO DO MAPA
-   A capa gira PARA A FRENTE,
-   em direção ao espectador.
+   ANIMAÇÃO DA CAPA
 ======================================== */
 
-.dobras-mapa {
+.animacao-abertura {
   position: fixed;
-  z-index: 20;
+  z-index: 100;
   inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  perspective: 1400px;
-  perspective-origin: 50% 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1800px;
+  background:
+    radial-gradient(
+      ellipse at center,
+      #493426,
+      #211813 75%,
+      #120e0c
+    );
+  opacity: 1;
+  transition: opacity 0.45s ease;
+}
+
+.animacao-abertura.concluida {
+  opacity: 0;
   pointer-events: none;
-  background: transparent;
+}
+
+.capa-animada {
+  position: relative;
+  width: min(
+    440px,
+    calc(100vw - 32px),
+    calc((100svh - 40px) * 2 / 3)
+  );
+  aspect-ratio: 2 / 3;
+  transform-style: preserve-3d;
 }
 
 .painel-mapa {
   position: absolute;
-  top: 50%;
-  width: min(18vw, 220px);
-  height: min(78vh, 950px);
-  height: min(78svh, 950px);
+  top: 0;
+  width: 50%;
+  height: 100%;
   background-image: url("Mapa-fechado.png");
   background-repeat: no-repeat;
   background-size: 200% 100%;
   background-color: #c99b5f;
-  transform-style: preserve-3d;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
   will-change: transform;
 }
 
+/* METADE ESQUERDA:
+   Abre do centro para a esquerda: 0 até -90 graus. */
+
 .painel-esquerdo {
-  right: 50%;
-  transform: translateY(-50%) rotateY(0deg);
+  left: 0;
   transform-origin: right center;
+  transform: rotateY(0deg);
   background-position: left center;
-  border-right: 1px solid rgba(61, 29, 15, 0.45);
 }
+
+/* METADE DIREITA:
+   Abre do centro para a direita: 0 até +90 graus. */
 
 .painel-direito {
-  left: 50%;
-  transform: translateY(-50%) rotateY(0deg);
+  right: 0;
   transform-origin: left center;
+  transform: rotateY(0deg);
   background-position: right center;
-  border-left: 1px solid rgba(61, 29, 15, 0.45);
 }
 
-/* A capa desaparece somente depois da abertura completa. */
-.mapa-aberto .dobras-mapa {
-  display: none;
+/* ABERTURA */
+
+.animacao-abertura.abrindo .painel-esquerdo {
+  animation: abrirEsquerda 3.5s cubic-bezier(0.45, 0, 0.2, 1) forwards;
 }
 
-/* ========================================
-   ABERTURA: PARA A FRENTE
-======================================== */
-
-.convite-principal.abrindo .painel-esquerdo {
-  animation: abrirPainelEsquerdo 2.6s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+.animacao-abertura.abrindo .painel-direito {
+  animation: abrirDireita 3.5s cubic-bezier(0.45, 0, 0.2, 1) forwards;
 }
 
-.convite-principal.abrindo .painel-direito {
-  animation: abrirPainelDireito 2.6s cubic-bezier(0.45, 0, 0.2, 1) forwards;
-}
-
-@keyframes abrirPainelEsquerdo {
+@keyframes abrirEsquerda {
   from {
-    transform: translateY(-50%) rotateY(0deg);
+    transform: rotateY(0deg);
   }
 
   to {
-    transform: translateY(-50%) rotateY(82deg);
+    transform: rotateY(-90deg);
   }
 }
 
-@keyframes abrirPainelDireito {
+@keyframes abrirDireita {
   from {
-    transform: translateY(-50%) rotateY(0deg);
+    transform: rotateY(0deg);
   }
 
   to {
-    transform: translateY(-50%) rotateY(-82deg);
+    transform: rotateY(90deg);
   }
 }
 
-/* ========================================
-   PREPARAÇÃO PARA FECHAR
-======================================== */
+/* FECHAMENTO:
+   Começa com as duas metades abertas e volta ao centro. */
 
-.preparando-fechamento .painel-esquerdo {
-  transform: translateY(-50%) rotateY(82deg);
+.animacao-abertura.estado-aberto .painel-esquerdo {
+  transform: rotateY(-90deg);
 }
 
-.preparando-fechamento .painel-direito {
-  transform: translateY(-50%) rotateY(-82deg);
+.animacao-abertura.estado-aberto .painel-direito {
+  transform: rotateY(90deg);
 }
 
-/* ========================================
-   FECHAMENTO: MOVIMENTO INVERSO
-======================================== */
-
-.convite-principal.fechando .painel-esquerdo {
-  animation: fecharPainelEsquerdo 2.6s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+.animacao-abertura.fechando .painel-esquerdo {
+  animation: fecharEsquerda 3.5s cubic-bezier(0.45, 0, 0.2, 1) forwards;
 }
 
-.convite-principal.fechando .painel-direito {
-  animation: fecharPainelDireito 2.6s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+.animacao-abertura.fechando .painel-direito {
+  animation: fecharDireita 3.5s cubic-bezier(0.45, 0, 0.2, 1) forwards;
 }
 
-@keyframes fecharPainelEsquerdo {
+@keyframes fecharEsquerda {
   from {
-    transform: translateY(-50%) rotateY(82deg);
+    transform: rotateY(-90deg);
   }
 
   to {
-    transform: translateY(-50%) rotateY(0deg);
+    transform: rotateY(0deg);
   }
 }
 
-@keyframes fecharPainelDireito {
+@keyframes fecharDireita {
   from {
-    transform: translateY(-50%) rotateY(-82deg);
+    transform: rotateY(90deg);
   }
 
   to {
-    transform: translateY(-50%) rotateY(0deg);
+    transform: rotateY(0deg);
   }
 }
 
@@ -611,12 +578,12 @@ button {
   }
 
   .capa-inicial {
-    width: min(100%, 440px);
-    gap: 17px;
-  }
-
-  .imagem-capa {
-    max-height: 72vh;
+    width: min(
+      440px,
+      calc(100vw - 32px),
+      calc((100svh - 120px) * 2 / 3)
+    );
+    gap: 18px;
   }
 
   .convite-principal {
@@ -628,7 +595,7 @@ button {
   }
 
   .cabecalho-convite {
-    padding: 31% 7% 7%;
+    padding-top: 42%;
   }
 
   .identificacao {
@@ -639,9 +606,9 @@ button {
     margin: 8px 0;
   }
 
-  .faixa-nome {
-    min-height: 48px;
-    padding: 9px 20px;
+  .imagem-nome {
+    width: 68%;
+    max-height: 85px;
   }
 
   .corpo-mapa {
@@ -649,36 +616,30 @@ button {
   }
 
   .mensagem-central {
-    width: 82%;
-    margin-bottom: 9px;
-    padding: 10px 5px;
+    margin-bottom: 8px;
+    padding: 10px 8px;
   }
 
   .detalhe {
-    padding: 17px 8px;
+    padding: 16px 8px;
   }
 
   .dress-code {
     margin-top: 8px;
     margin-bottom: 8px;
-    padding: 13px 8px;
+    padding: 12px 10px;
   }
 
   .rodape-convite {
-    margin-top: 0;
-    padding-top: 5px;
-  }
-
-  .painel-mapa {
-    width: min(18vw, 110px);
-    height: min(78svh, 950px);
+    margin-top: 5px;
+    padding-top: 8px;
   }
 }
 
 @media (max-width: 380px) {
   .botao-magico {
-    padding: 11px 15px;
-    font-size: 0.72rem;
+    padding: 11px 20px;
+    font-size: 0.78rem;
   }
 
   .cabecalho-convite h1 {
@@ -689,18 +650,12 @@ button {
     margin-bottom: 7px;
   }
 
-  .faixa-nome {
-    min-height: 43px;
-    font-size: 0.95rem;
-    padding: 8px 16px;
+  .imagem-nome {
+    width: 72%;
   }
 
   .dress-code p {
-    font-size: 0.88rem;
-  }
-
-  .dress-code h3 {
-    font-size: 1rem;
+    font-size: 0.9rem;
   }
 }
 
