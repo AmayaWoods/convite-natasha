@@ -25,12 +25,17 @@ document.addEventListener("DOMContentLoaded", function () {
   function voltarParaCapa() {
     limparTemporizador();
 
+    mapa.classList.remove(
+      "abrindo",
+      "fechando",
+      "mapa-aberto",
+      "preparando-fechamento"
+    );
+
     mapa.hidden = true;
-    mapa.classList.remove("abrindo", "fechando");
-
     abertura.hidden = false;
-    window.scrollTo(0, 0);
 
+    window.scrollTo(0, 0);
     animando = false;
   }
 
@@ -46,20 +51,29 @@ document.addEventListener("DOMContentLoaded", function () {
     window.scrollTo(0, 0);
 
     if (movimentoReduzido.matches) {
-      mapa.classList.remove("abrindo", "fechando");
+      mapa.classList.add("mapa-aberto");
       animando = false;
       return;
     }
 
-    mapa.classList.remove("fechando");
+    mapa.classList.remove(
+      "mapa-aberto",
+      "fechando",
+      "preparando-fechamento"
+    );
+
     void mapa.offsetWidth;
 
     mapa.classList.add("abrindo");
 
     temporizador = setTimeout(function () {
       mapa.classList.remove("abrindo");
-      animando = false;
+
+      // Mantém o convite aberto e esconde a capa.
+      mapa.classList.add("mapa-aberto");
+
       temporizador = null;
+      animando = false;
     }, TEMPO_ANIMACAO);
   }
 
@@ -74,9 +88,14 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
-    mapa.classList.remove("abrindo");
+    // Prepara os painéis na posição totalmente aberta.
+    mapa.classList.remove("mapa-aberto", "abrindo");
+    mapa.classList.add("preparando-fechamento");
+
     void mapa.offsetWidth;
 
+    // Agora os painéis retornam ao centro.
+    mapa.classList.remove("preparando-fechamento");
     mapa.classList.add("fechando");
 
     temporizador = setTimeout(function () {
@@ -87,6 +106,5 @@ document.addEventListener("DOMContentLoaded", function () {
   botaoAbrir.addEventListener("click", abrirMapa);
   botaoFechar.addEventListener("click", fecharMapa);
 
-  // O convite sempre começa com a capa fechada.
   voltarParaCapa();
 });
