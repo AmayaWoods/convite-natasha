@@ -1,37 +1,44 @@
 
-const abertura = document.getElementById("abertura");
-const transicao = document.getElementById("transicao");
-const mapa = document.getElementById("mapa");
+document.addEventListener("DOMContentLoaded", () => {
+  const abertura = document.getElementById("abertura");
+  const transicao = document.getElementById("transicao");
+  const mapa = document.getElementById("mapa");
 
-const botaoAbrir = document.getElementById("abrir-mapa");
-const botaoFechar = document.getElementById("fechar-mapa");
+  const botaoAbrir = document.getElementById("abrir-mapa");
+  const botaoFechar = document.getElementById("fechar-mapa");
 
-let temporizador;
+  if (!abertura || !transicao || !mapa || !botaoAbrir || !botaoFechar) {
+    console.error("Não foi possível localizar todos os elementos do convite.");
+    return;
+  }
 
-// Abrir o mapa
-botaoAbrir.addEventListener("click", () => {
-  abertura.hidden = true;
-  mapa.hidden = true;
-  transicao.hidden = false;
+  let temporizador;
 
-  // Aguarda as pegadas percorrerem o mapa
-  temporizador = setTimeout(() => {
-    transicao.hidden = true;
-    mapa.hidden = false;
-  }, 2800);
-});
+  function mostrarTela(tela) {
+    abertura.hidden = tela !== abertura;
+    transicao.hidden = tela !== transicao;
+    mapa.hidden = tela !== mapa;
 
-// Fechar o mapa
-botaoFechar.addEventListener("click", () => {
-  clearTimeout(temporizador);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
 
-  mapa.hidden = true;
-  transicao.hidden = true;
-  abertura.hidden = false;
+  // ABRIR O MAPA
+  botaoAbrir.addEventListener("click", () => {
+    clearTimeout(temporizador);
 
-  // Volta ao início da página
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
+    mostrarTela(transicao);
+
+    temporizador = setTimeout(() => {
+      mostrarTela(mapa);
+    }, 3500);
+  });
+
+  // FECHAR O MAPA
+  botaoFechar.addEventListener("click", (evento) => {
+    evento.preventDefault();
+
+    clearTimeout(temporizador);
+
+    mostrarTela(abertura);
   });
 });
