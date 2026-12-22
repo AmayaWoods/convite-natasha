@@ -18,7 +18,10 @@ document.addEventListener("DOMContentLoaded", function () {
   const TEMPO_FECHAMENTO = 1700;
 
   function limparTemporizadores() {
-    temporizadores.forEach(clearTimeout);
+    temporizadores.forEach(function (temporizador) {
+      clearTimeout(temporizador);
+    });
+
     temporizadores = [];
   }
 
@@ -28,17 +31,20 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function mostrarAbertura() {
-    abertura.hidden = false;
-    abertura.classList.add("ativa");
+    limparTemporizadores();
 
+    abertura.hidden = false;
     mapa.hidden = true;
-    mapa.classList.remove("ativa");
+
     mapa.classList.remove(
+      "ativa",
       "abrindo",
       "fechando",
       "conteudo-revelado",
       "mostrando-pegadas"
     );
+
+    abertura.classList.add("ativa");
 
     window.scrollTo(0, 0);
   }
@@ -61,8 +67,7 @@ document.addEventListener("DOMContentLoaded", function () {
       "mostrando-pegadas"
     );
 
-    // Reinicia a animação da capa.
-    void mapa.offsetWidth;
+    window.scrollTo(0, 0);
 
     if (movimentoReduzido.matches) {
       mapa.classList.add("conteudo-revelado");
@@ -70,23 +75,20 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
-    // Desdobra a imagem do mapa fechado.
+    void mapa.offsetWidth;
+
     mapa.classList.add("abrindo");
 
-    // Depois da abertura, as pegadas percorrem o mapa.
     agendar(function () {
       mapa.classList.remove("abrindo");
       mapa.classList.add("mostrando-pegadas");
     }, TEMPO_ABERTURA);
 
-    // Revela o convite depois do percurso das pegadas.
     agendar(function () {
       mapa.classList.remove("mostrando-pegadas");
       mapa.classList.add("conteudo-revelado");
       animando = false;
     }, TEMPO_ABERTURA + TEMPO_PEGADAS);
-
-    window.scrollTo(0, 0);
   }
 
   function fecharMapa() {
@@ -101,30 +103,24 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
-    // Primeiro desaparecem as informações e as pegadas.
     mapa.classList.remove(
       "conteudo-revelado",
       "mostrando-pegadas",
       "abrindo"
     );
 
-    // Reinicia a camada para executar a animação inversa.
     void mapa.offsetWidth;
 
-    // O mapa fechado volta a aparecer.
     mapa.classList.add("fechando");
 
     agendar(function () {
       mostrarAbertura();
       animando = false;
     }, TEMPO_FECHAMENTO);
-
-    window.scrollTo(0, 0);
   }
 
   botaoAbrir.addEventListener("click", abrirMapa);
   botaoFechar.addEventListener("click", fecharMapa);
 
-  // O convite sempre começa fechado.
   mostrarAbertura();
 });
