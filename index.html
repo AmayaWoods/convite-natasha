@@ -9,38 +9,44 @@
   <title>Natasha | 24 anos</title>
   <meta name="description" content="Você está convidado para uma noite mágica.">
 
-  <link rel="stylesheet" href="style.css?v=7">
-  <script src="script.js?v=4" defer></script>
+  <link rel="stylesheet" href="style.css?v=8">
+  <script src="script.js?v=5" defer></script>
 </head>
 
 <body>
   <main id="convite">
 
-    <!-- TELA INICIAL: MAPA FECHADO -->
-    <section id="abertura" class="tela abertura ativa">
-      <div class="conteudo-abertura">
-
-        <p class="frase-abertura">
-          Juro solenemente não fazer nada de bom.
-        </p>
-
-        <button
-          id="abrir-mapa"
-          class="botao-magico"
-          type="button"
-          aria-label="Abrir o Mapa do Maroto"
+    <!-- TELA INICIAL -->
+    <section id="abertura" class="tela abertura">
+      <div class="capa-inicial">
+        <img
+          src="Mapa-fechado.png"
+          alt="Mapa do Maroto fechado"
+          class="imagem-capa"
         >
-          Revelar o mapa
-        </button>
 
-        <p class="instrucao">
-          Toque para descobrir o que está escondido...
-        </p>
+        <div class="conteudo-abertura">
+          <p class="frase-abertura">
+            Juro solenemente não fazer nada de bom.
+          </p>
 
+          <button
+            id="abrir-mapa"
+            class="botao-magico"
+            type="button"
+            aria-label="Abrir o Mapa do Maroto"
+          >
+            Revelar o mapa
+          </button>
+
+          <p class="instrucao">
+            Toque para descobrir o que está escondido...
+          </p>
+        </div>
       </div>
     </section>
 
-    <!-- MAPA ABERTO -->
+    <!-- CONVITE -->
     <section
       id="mapa"
       class="tela convite-principal"
@@ -48,7 +54,7 @@
       aria-label="Convite de aniversário de Natasha"
     >
 
-      <!-- CAMADA ANIMADA DO MAPA FECHADO -->
+      <!-- CAPA FECHADA SOBRE O MAPA ABERTO -->
       <div class="mapa-fechado-camada" aria-hidden="true">
         <img
           src="Mapa-fechado.png"
@@ -57,7 +63,7 @@
         >
       </div>
 
-      <!-- PEGADAS QUE PERCORREM O MAPA -->
+      <!-- PEGADAS -->
       <div class="pegadas-mapa" aria-hidden="true">
         <span>👣</span>
         <span>👣</span>
@@ -71,7 +77,7 @@
 
       <div class="pergaminho">
 
-        <!-- CABEÇALHO ILUSTRADO -->
+        <!-- CABEÇALHO -->
         <div class="cabecalho-ilustrado">
           <header class="cabecalho-convite">
 
@@ -85,9 +91,7 @@
               ✦ ───────── ✦
             </div>
 
-            <p class="apresentacao">
-              Para celebrar os
-            </p>
+            <p class="apresentacao">Para celebrar os</p>
 
             <h2 class="idade">24 anos de</h2>
 
@@ -98,14 +102,14 @@
           </header>
         </div>
 
-        <!-- CONTINUAÇÃO DO MAPA -->
+        <!-- CORPO -->
         <div class="corpo-mapa">
 
-          <div class="ilustracao-mapa">
+          <div class="mensagem-central">
             <p>✦ Uma jornada especial nos aguarda ✦</p>
           </div>
 
-          <!-- INFORMAÇÕES DA FESTA -->
+          <!-- DATA, HORÁRIO E LOCAL -->
           <section class="detalhes-festa" aria-label="Informações da festa">
 
             <div class="detalhe">
@@ -117,7 +121,7 @@
             <div class="detalhe">
               <span class="simbolo" aria-hidden="true">✧</span>
               <h3>Horário</h3>
-              <p>19h00</p>
+              <p>19h</p>
             </div>
 
             <div class="detalhe detalhe-local">
@@ -150,16 +154,16 @@
           <section class="dress-code" aria-label="Código de vestimenta">
 
             <div class="ornamento-dress-code" aria-hidden="true">
-              ✦ ───── ✧ ───── ✦
+              ✦ ───────── ✧ ───────── ✦
             </div>
 
-            <span class="simbolo" aria-hidden="true">♜</span>
+            <span class="simbolo-dress-code" aria-hidden="true">♜</span>
 
             <h3>Dress code: Sua casa em Hogwarts!</h3>
 
-            <p>
+            <p class="orientacao-dress-code">
               Venha com uma peça preta por baixo ou seu uniforme
-              de Hogwarts e não esqueça de incluir algum detalhe
+              de Hogwarts. Não esqueça de incluir um detalhe
               que represente sua casa!
             </p>
 
@@ -171,14 +175,14 @@
               Toda bruxa e todo bruxo tem uma casa para representar!
             </p>
 
+            <div class="ornamento-dress-code" aria-hidden="true">
+              ❧ ───────── ✦ ───────── ❧
+            </div>
+
           </section>
 
           <!-- RODAPÉ -->
           <footer class="rodape-convite">
-
-            <div class="ornamento-rodape" aria-hidden="true">
-              ❧ ───── ✦ ───── ❧
-            </div>
 
             <p>
               Prepare-se para uma noite de magia,
