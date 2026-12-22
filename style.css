@@ -45,13 +45,6 @@ button {
   display: none !important;
 }
 
-/* TEXTURA */
-
-.abertura,
-.pergaminho {
-  background-color: #dfc18b;
-}
-
 /* ABERTURA */
 
 .abertura {
@@ -104,13 +97,6 @@ button {
   padding: 35px 15px;
 }
 
-.pequeno-titulo {
-  font-size: 0.85rem;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  color: #71502f;
-}
-
 .frase-abertura {
   max-width: 720px;
   margin: 35px auto;
@@ -148,7 +134,7 @@ button {
   color: #71502f;
 }
 
-/* TRANSIÇÃO */
+/* TRANSIÇÃO DAS PEGADAS */
 
 .transicao {
   min-height: 100vh;
@@ -221,7 +207,7 @@ button {
   }
 }
 
-/* CONVITE PRINCIPAL */
+/* ÁREA DO CONVITE */
 
 .convite-principal {
   min-height: 100vh;
@@ -231,40 +217,43 @@ button {
   background: radial-gradient(ellipse at center, #735438, #17120f);
 }
 
-/* PERGAMINHO ILUSTRADO */
-
 .pergaminho {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   width: min(100%, 900px);
-  padding: 245px clamp(25px, 5vw, 60px) 55px;
-  text-align: center;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #dfc18b;
   border: 8px double #684929;
   box-shadow:
     0 0 0 5px #2b1d13,
-    0 0 40px #000b,
-    inset 0 0 45px #805b3233;
-
-  /* Mantém a proporção original da ilustração */
-  background-color: #dfc18b;
-  background-image:
-    url("mapa-fundo.png"),
-    radial-gradient(ellipse at 50% 50%, #f4dfb5, #d7b77f);
-  background-repeat: no-repeat, repeat;
-  background-position: center top, center;
-  background-size: 100% auto, auto;
+    0 0 40px #000b;
 }
 
-/* CABEÇALHO */
+/* PRIMEIRA IMAGEM — MAPA DO CABEÇALHO */
+
+.cabecalho-ilustrado {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  min-height: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 5%;
+  background-color: #d9b77f;
+  background-image: url("mapa-fundo.png");
+  background-position: center top;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* CARTÃO DO TÍTULO */
 
 .cabecalho-convite {
-  position: relative;
-  z-index: 1;
-  padding: 22px 16px;
-  background: #f2dfb5d9;
+  width: 100%;
+  padding: clamp(18px, 4vw, 35px);
+  text-align: center;
+  background: #f2dfb5df;
   border: 1px solid #80613b99;
-  box-shadow: 0 3px 12px #68492922;
+  box-shadow: 0 3px 12px #68492933;
 }
 
 .identificacao {
@@ -313,17 +302,31 @@ h1 {
   box-shadow: 0 4px 8px #4a281e66;
 }
 
+/* SEGUNDA IMAGEM — CONTINUAÇÃO DO PERGAMINHO */
+
+.corpo-mapa {
+  position: relative;
+  padding: 35px clamp(20px, 5vw, 55px) 55px;
+  background-color: #e5c58e;
+  background-image: url("mapa-continuacao.png");
+  background-position: center top;
+  background-size: 100% auto;
+  background-repeat: repeat-y;
+}
+
 /* FRASE CENTRAL */
 
 .ilustracao-mapa {
   position: relative;
-  margin: 35px 0;
-  padding: 20px 15px;
-  border-top: 1px dashed #76512e;
-  border-bottom: 1px dashed #76512e;
+  margin: 15px 0 35px;
+  padding: 22px 15px;
+  text-align: center;
   font-style: italic;
   font-size: clamp(1rem, 3vw, 1.2rem);
-  background: #f2dfb5c9;
+  background: #f2dfb5d9;
+  border-top: 1px dashed #76512e;
+  border-bottom: 1px dashed #76512e;
+  box-shadow: 0 2px 8px #68492922;
 }
 
 .ilustracao-mapa p {
@@ -336,10 +339,9 @@ h1 {
   display: block;
   color: #76512e;
   font-size: 1.3rem;
-  opacity: 0.75;
 }
 
-/* INFORMAÇÕES DA FESTA */
+/* CARTÕES DE INFORMAÇÕES */
 
 .detalhes-festa {
   display: grid;
@@ -352,10 +354,11 @@ h1 {
 .detalhe {
   min-width: 0;
   padding: 22px 12px;
+  text-align: center;
   border: 1px solid #80613b99;
   outline: 1px dashed #80613b66;
   outline-offset: 3px;
-  background: #f2dfb5e8;
+  background: #f2dfb5ed;
   box-shadow: 0 3px 10px #68492922;
 }
 
@@ -378,6 +381,8 @@ h1 {
   overflow-wrap: anywhere;
 }
 
+/* LINK DO MAPA */
+
 .link-localizacao {
   display: inline-block;
   margin-top: 15px;
@@ -398,10 +403,9 @@ h1 {
 /* RODAPÉ */
 
 .rodape-convite {
-  position: relative;
-  z-index: 1;
   margin-top: 40px;
   padding: 25px 18px;
+  text-align: center;
   line-height: 1.8;
   background: #f2dfb5e8;
   border: 1px solid #80613b99;
@@ -427,10 +431,6 @@ h1 {
 @media (max-width: 800px) {
   .convite-principal {
     padding: 20px 12px;
-  }
-
-  .pergaminho {
-    padding: 210px 25px 40px;
   }
 
   .detalhes-festa {
@@ -460,13 +460,16 @@ h1 {
 
   .pergaminho {
     width: 100%;
-    padding: 220px 15px 25px;
     border-width: 5px;
-    background-size: 100% auto, auto;
+  }
+
+  .cabecalho-ilustrado {
+    aspect-ratio: 2 / 3;
+    padding: 4%;
   }
 
   .cabecalho-convite {
-    padding: 18px 12px;
+    padding: 16px 12px;
   }
 
   h1 {
@@ -474,11 +477,16 @@ h1 {
   }
 
   .nome-aniversariante {
-    padding: 12px 15px;
+    padding: 10px 13px;
+  }
+
+  .corpo-mapa {
+    padding: 25px 15px 35px;
+    background-size: 100% auto;
   }
 
   .ilustracao-mapa {
-    margin: 25px 0;
+    margin: 10px 0 28px;
     padding: 17px 10px;
   }
 
@@ -512,19 +520,15 @@ h1 {
   }
 }
 
-/* TELAS MUITO PEQUENAS */
+/* CELULARES PEQUENOS */
 
 @media (max-width: 380px) {
-  .pergaminho {
-    padding: 190px 12px 22px;
-  }
-
   .identificacao {
     font-size: 0.8rem;
   }
 
   .nome-aniversariante {
-    font-size: 1.8rem;
+    font-size: 1.65rem;
   }
 
   .botao-magico,
