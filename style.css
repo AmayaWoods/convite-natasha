@@ -163,18 +163,20 @@ button {
   text-shadow: 0 1px 2px rgba(255, 235, 196, 0.65);
 }
 
+/* Subiu 10px usando margem negativa no topo */
 .identificacao {
   max-width: 85%;
-  margin: 0 0 9px;
+  margin: -10px 0 9px;
   font-size: clamp(0.78rem, 2vw, 1.05rem);
   letter-spacing: 1px;
   font-style: italic;
 }
 
+/* Reduzido em ~2px (0.125rem) no mínimo e no máximo */
 .cabecalho-convite h1 {
   max-width: 95%;
   margin: 0;
-  font-size: clamp(1.4rem, 4.7vw, 3.1rem);
+  font-size: clamp(1.275rem, 4.5vw, 2.975rem);
   line-height: 1.15;
   text-transform: uppercase;
 }
@@ -186,15 +188,17 @@ button {
   letter-spacing: 2px;
 }
 
+/* Aumentado em ~2px (0.125rem) no mínimo e no máximo */
 .apresentacao {
   margin: 5px 0 0;
-  font-size: clamp(0.9rem, 2vw, 1.2rem);
+  font-size: clamp(1.025rem, 2.2vw, 1.325rem);
   font-style: italic;
 }
 
+/* Aumentado em ~2px (0.125rem) no mínimo e no máximo */
 .idade {
   margin: 4px 0 10px;
-  font-size: clamp(1.2rem, 3.5vw, 2rem);
+  font-size: clamp(1.325rem, 3.7vw, 2.125rem);
   font-weight: normal;
   font-style: italic;
 }
@@ -203,10 +207,12 @@ button {
    BANDEIRA COM O NOME
 ======================================== */
 
+/* Desceu 10px (margin-top) e aumentou levemente o limite de tamanho */
 .imagem-nome {
   display: block;
-  width: min(65%, 310px);
-  max-height: 110px;
+  margin-top: 10px;
+  width: min(67%, 315px);
+  max-height: 112px;
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 4px 5px rgba(49, 23, 13, 0.3));
@@ -231,7 +237,7 @@ button {
 
 .mensagem-central {
   max-width: 560px;
-  margin: 0 auto 12px;
+  margin: 10px auto 12px;
   padding: 12px 8px;
   text-align: center;
   color: #563321;
@@ -425,45 +431,6 @@ button {
   transform: translateY(-2px);
 }
 
-/* ========================================
-   ANIMAÇÃO DA CAPA
-======================================== */
-
-.animacao-abertura {
-  position: fixed;
-  z-index: 100;
-  inset: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  perspective: 1800px;
-  background:
-    radial-gradient(
-      ellipse at center,
-      #493426,
-      #211813 75%,
-      #120e0c
-    );
-  opacity: 1;
-  transition: opacity 0.45s ease;
-}
-
-.animacao-abertura.concluida {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.capa-animada {
-  position: relative;
-  width: min(
-    440px,
-    calc(100vw - 32px),
-    calc((100svh - 40px) * 2 / 3)
-  );
-  aspect-ratio: 2 / 3;
-  transform-style: preserve-3d;
-}
-
 .painel-mapa {
   position: absolute;
   top: 0;
@@ -473,49 +440,49 @@ button {
   background-repeat: no-repeat;
   background-size: 200% 100%;
   background-color: #c99b5f;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+  /* Removemos backface-visibility: hidden para a parte de trás da aba continuar visível ao abrir mais de 90° */
   transform-style: preserve-3d;
   will-change: transform;
+  /* Sombra sutil para dar profundidade 3D ao abrir */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 
 /* METADE ESQUERDA:
-   Abre do centro para a esquerda: 0 até -90 graus. */
-
+   Dobradiça na borda ESQUERDA. Abre puxando o centro para fora/esquerda. */
 .painel-esquerdo {
   left: 0;
-  transform-origin: right center;
+  transform-origin: left center;
   transform: rotateY(0deg);
   background-position: left center;
 }
 
 /* METADE DIREITA:
-   Abre do centro para a direita: 0 até +90 graus. */
-
+   Dobradiça na borda DIREITA. Abre puxando o centro para fora/direita. */
 .painel-direito {
   right: 0;
-  transform-origin: left center;
+  transform-origin: right center;
   transform: rotateY(0deg);
   background-position: right center;
 }
 
-/* ABERTURA */
+/* ========================================
+   ABERTURA (Abre até 140deg para sair da frente do convite)
+======================================== */
 
 .animacao-abertura.abrindo .painel-esquerdo {
-  animation: abrirEsquerda 3.5s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+  animation: abrirEsquerda 2.8s cubic-bezier(0.45, 0, 0.2, 1) forwards;
 }
 
 .animacao-abertura.abrindo .painel-direito {
-  animation: abrirDireita 3.5s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+  animation: abrirDireita 2.8s cubic-bezier(0.45, 0, 0.2, 1) forwards;
 }
 
 @keyframes abrirEsquerda {
   from {
     transform: rotateY(0deg);
   }
-
   to {
-    transform: rotateY(-90deg);
+    transform: rotateY(-140deg);
   }
 }
 
@@ -523,36 +490,36 @@ button {
   from {
     transform: rotateY(0deg);
   }
-
   to {
-    transform: rotateY(90deg);
+    transform: rotateY(140deg);
   }
 }
 
-/* FECHAMENTO:
-   Começa com as duas metades abertas e volta ao centro. */
+/* ========================================
+   FECHAMENTO (Sem piscar)
+======================================== */
 
 .animacao-abertura.estado-aberto .painel-esquerdo {
-  transform: rotateY(-90deg);
+  transform: rotateY(-140deg);
 }
 
 .animacao-abertura.estado-aberto .painel-direito {
-  transform: rotateY(90deg);
+  transform: rotateY(140deg);
 }
 
+/* O "both" no final garante que o quadro inicial (140deg) seja aplicado imediatamente, evitando o flash */
 .animacao-abertura.fechando .painel-esquerdo {
-  animation: fecharEsquerda 3.5s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+  animation: fecharEsquerda 2.8s cubic-bezier(0.45, 0, 0.2, 1) both;
 }
 
 .animacao-abertura.fechando .painel-direito {
-  animation: fecharDireita 3.5s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+  animation: fecharDireita 2.8s cubic-bezier(0.45, 0, 0.2, 1) both;
 }
 
 @keyframes fecharEsquerda {
   from {
-    transform: rotateY(-90deg);
+    transform: rotateY(-140deg);
   }
-
   to {
     transform: rotateY(0deg);
   }
@@ -560,14 +527,12 @@ button {
 
 @keyframes fecharDireita {
   from {
-    transform: rotateY(90deg);
+    transform: rotateY(140deg);
   }
-
   to {
     transform: rotateY(0deg);
   }
 }
-
 /* ========================================
    RESPONSIVIDADE
 ======================================== */
