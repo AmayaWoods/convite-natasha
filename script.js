@@ -6,19 +6,68 @@ document.addEventListener("DOMContentLoaded", function () {
   const botaoAbrir = document.getElementById("abrir-mapa");
   const botaoFechar = document.getElementById("fechar-mapa");
 
+  const audio = document.getElementById("tema-harry-potter");
+  const botaoMusica = document.getElementById("controle-musica");
+
   const movimentoReduzido = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   );
 
-  const TEMPO_ANIMACAO = 1400;
+  // Deve ser igual à duração definida no CSS.
+  const TEMPO_ANIMACAO = 4000;
 
   let animando = false;
   let temporizador = null;
+  let musicaTocando = false;
 
   function limparTemporizador() {
     if (temporizador !== null) {
       clearTimeout(temporizador);
       temporizador = null;
+    }
+  }
+
+  function atualizarBotaoMusica() {
+    if (musicaTocando) {
+      botaoMusica.textContent = "Pausar música";
+      botaoMusica.setAttribute("aria-pressed", "true");
+    } else {
+      botaoMusica.textContent = "Tocar música";
+      botaoMusica.setAttribute("aria-pressed", "false");
+    }
+  }
+
+  function tocarMusica() {
+    if (!audio) return;
+
+    const tentativa = audio.play();
+
+    if (tentativa !== undefined) {
+      tentativa
+        .then(function () {
+          musicaTocando = true;
+          atualizarBotaoMusica();
+        })
+        .catch(function () {
+          musicaTocando = false;
+          atualizarBotaoMusica();
+        });
+    }
+  }
+
+  function pausarMusica() {
+    if (!audio) return;
+
+    audio.pause();
+    musicaTocando = false;
+    atualizarBotaoMusica();
+  }
+
+  function alternarMusica() {
+    if (audio.paused) {
+      tocarMusica();
+    } else {
+      pausarMusica();
     }
   }
 
@@ -35,6 +84,8 @@ document.addEventListener("DOMContentLoaded", function () {
     mapa.hidden = true;
     abertura.hidden = false;
 
+    pausarMusica();
+
     window.scrollTo(0, 0);
     animando = false;
   }
@@ -49,6 +100,9 @@ document.addEventListener("DOMContentLoaded", function () {
     mapa.hidden = false;
 
     window.scrollTo(0, 0);
+
+    // A música começa após o toque no botão.
+    tocarMusica();
 
     if (movimentoReduzido.matches) {
       mapa.classList.add("mapa-aberto");
@@ -68,8 +122,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     temporizador = setTimeout(function () {
       mapa.classList.remove("abrindo");
-
-      // Mantém o convite aberto e esconde a capa.
       mapa.classList.add("mapa-aberto");
 
       temporizador = null;
@@ -88,13 +140,14 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
-    // Prepara os painéis na posição totalmente aberta.
+    // Primeiro posiciona as capas como se estivessem abertas.
     mapa.classList.remove("mapa-aberto", "abrindo");
     mapa.classList.add("preparando-fechamento");
 
+    // Garante que o navegador aplique a posição antes de animar.
     void mapa.offsetWidth;
 
-    // Agora os painéis retornam ao centro.
+    // As duas metades retornam das laterais para o centro.
     mapa.classList.remove("preparando-fechamento");
     mapa.classList.add("fechando");
 
@@ -105,6 +158,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
   botaoAbrir.addEventListener("click", abrirMapa);
   botaoFechar.addEventListener("click", fecharMapa);
+  botaoMusica.addEventListener("click", alternarMusica);
+
+  audio.addEventListener("ended", function () {
+    musicaTocando = false;
+    atualizarBotaoMusica();
+  });
 
   voltarParaCapa();
 });
