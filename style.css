@@ -560,3 +560,54 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* ========================================
+   DRESS CODE - HOGWARTS
+======================================== */
+
+.dress-code {
+  max-width: 680px;
+  margin: 5px auto 25px;
+  padding: 15px 18px;
+  text-align: center;
+  color: #4b3020;
+  background: transparent;
+}
+
+.ornamento-dress-code {
+  margin-bottom: 12px;
+  color: #762d27;
+  letter-spacing: 2px;
+}
+
+.dress-code .simbolo {
+  margin-bottom: 5px;
+  color: #762d27;
+  font-size: 1.5rem;
+}
+
+.dress-code h3 {
+  margin: 8px 0 12px;
+  color: #70251d;
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  font-weight: normal;
+  font-style: italic;
+}
+
+.dress-code p {
+  margin: 8px auto;
+  max-width: 570px;
+  font-size: clamp(0.88rem, 2vw, 1rem);
+  line-height: 1.6;
+}
+
+.dress-code .casas-hogwarts {
+  color: #70251d;
+  font-weight: bold;
+  letter-spacing: 0.3px;
+}
+
+.dress-code .frase-dress-code {
+  font-style: italic;
+}
