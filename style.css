@@ -438,24 +438,38 @@ button {
 }
 
 /* ========================================
-   PAINÉIS DA CAPA FECHADA
+   CAPA DIVIDIDA EM PAINÉIS
 ======================================== */
 
 .dobras-mapa {
-  position: absolute;
-  z-index: 5;
-  inset: 18px 12px 35px;
-  width: min(calc(100% - 24px), 900px);
-  margin: 0 auto;
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   perspective: 1800px;
   pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    #493426,
+    #211813 75%,
+    #120e0c
+  );
 }
 
 .painel-mapa {
   position: absolute;
-  top: 0;
-  width: 50%;
-  height: 100%;
+  top: 50%;
+  width: min(
+    220px,
+    calc((100vw - 20px) / 2),
+    calc((100svh - 20px) / 3)
+  );
+  aspect-ratio: 1 / 3;
+  height: auto;
   background-image: url("Mapa-fechado.png");
   background-repeat: no-repeat;
   background-size: 200% 100%;
@@ -466,54 +480,71 @@ button {
 }
 
 .painel-esquerdo {
-  left: 0;
-  background-position: left center;
+  right: 50%;
+  left: auto;
+  transform: translateY(-50%) rotateY(0deg);
   transform-origin: right center;
+  background-position: left center;
   border-right: 1px solid rgba(61, 29, 15, 0.45);
-  box-shadow: inset -9px 0 12px -12px #1b0e08;
 }
 
 .painel-direito {
-  right: 0;
-  background-position: right center;
+  left: 50%;
+  right: auto;
+  transform: translateY(-50%) rotateY(0deg);
   transform-origin: left center;
+  background-position: right center;
   border-left: 1px solid rgba(61, 29, 15, 0.45);
-  box-shadow: inset 9px 0 12px -12px #1b0e08;
 }
 
-/* A capa fica sobre o convite antes da abertura. */
-.convite-principal .dobras-mapa {
-  display: block;
+/* Depois de abrir, os painéis deixam de existir visualmente. */
+.mapa-aberto .dobras-mapa {
+  display: none;
 }
 
 /* ========================================
    ANIMAÇÃO DE ABERTURA
+   Cada lado se afasta do centro.
 ======================================== */
 
 .convite-principal.abrindo .painel-esquerdo {
-  animation: abrirPainelEsquerdo 1.35s cubic-bezier(0.55, 0.05, 0.35, 1) forwards;
+  animation: abrirPainelEsquerdo 1.4s cubic-bezier(0.55, 0.05, 0.35, 1) forwards;
 }
 
 .convite-principal.abrindo .painel-direito {
-  animation: abrirPainelDireito 1.35s cubic-bezier(0.55, 0.05, 0.35, 1) forwards;
+  animation: abrirPainelDireito 1.4s cubic-bezier(0.55, 0.05, 0.35, 1) forwards;
 }
 
 @keyframes abrirPainelEsquerdo {
   from {
-    transform: rotateY(0deg);
+    transform: translateY(-50%) rotateY(0deg);
   }
+
   to {
-    transform: rotateY(-105deg);
+    transform: translateY(-50%) rotateY(105deg);
   }
 }
 
 @keyframes abrirPainelDireito {
   from {
-    transform: rotateY(0deg);
+    transform: translateY(-50%) rotateY(0deg);
   }
+
   to {
-    transform: rotateY(105deg);
+    transform: translateY(-50%) rotateY(-105deg);
   }
+}
+
+/* ========================================
+   POSIÇÃO ABERTA PARA O FECHAMENTO
+======================================== */
+
+.preparando-fechamento .painel-esquerdo {
+  transform: translateY(-50%) rotateY(105deg);
+}
+
+.preparando-fechamento .painel-direito {
+  transform: translateY(-50%) rotateY(-105deg);
 }
 
 /* ========================================
@@ -521,28 +552,30 @@ button {
 ======================================== */
 
 .convite-principal.fechando .painel-esquerdo {
-  animation: fecharPainelEsquerdo 1.35s cubic-bezier(0.55, 0.05, 0.35, 1) forwards;
+  animation: fecharPainelEsquerdo 1.4s cubic-bezier(0.55, 0.05, 0.35, 1) forwards;
 }
 
 .convite-principal.fechando .painel-direito {
-  animation: fecharPainelDireito 1.35s cubic-bezier(0.55, 0.05, 0.35, 1) forwards;
+  animation: fecharPainelDireito 1.4s cubic-bezier(0.55, 0.05, 0.35, 1) forwards;
 }
 
 @keyframes fecharPainelEsquerdo {
   from {
-    transform: rotateY(-105deg);
+    transform: translateY(-50%) rotateY(105deg);
   }
+
   to {
-    transform: rotateY(0deg);
+    transform: translateY(-50%) rotateY(0deg);
   }
 }
 
 @keyframes fecharPainelDireito {
   from {
-    transform: rotateY(105deg);
+    transform: translateY(-50%) rotateY(-105deg);
   }
+
   to {
-    transform: rotateY(0deg);
+    transform: translateY(-50%) rotateY(0deg);
   }
 }
 
@@ -561,7 +594,7 @@ button {
   }
 
   .imagem-capa {
-    max-height: 70vh;
+    max-height: 72vh;
   }
 
   .convite-principal {
@@ -610,11 +643,6 @@ button {
   .rodape-convite {
     margin-top: 8px;
     padding-top: 12px;
-  }
-
-  .dobras-mapa {
-    inset: 8px 5px 25px;
-    width: calc(100% - 10px);
   }
 }
 
