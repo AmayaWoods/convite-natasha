@@ -3,12 +3,16 @@
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
-  min-height: 100vh;
+  min-height: 100%;
+}
+
+body {
   background: #211a16;
   color: #382719;
-  font-family: Georgia, serif;
+  font-family: Georgia, "Times New Roman", serif;
 }
 
 button {
@@ -17,86 +21,310 @@ button {
 }
 
 #convite {
-  min-height: 100vh;
-  padding: 30px 16px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-#abertura,
-#mapa {
   width: 100%;
-  max-width: 850px;
-  min-height: 600px;
-  padding: 45px 30px;
-  text-align: center;
-  background:
-    radial-gradient(ellipse at center, transparent 35%, #80613b55 100%),
-    linear-gradient(135deg, #e8d4a8, #c9aa76, #e4d0a5);
-  border: 12px double #6e4d2d;
-  box-shadow: 0 0 35px #000;
+  min-height: 100vh;
 }
 
-#abertura {
+/* CONTROLE DAS TELAS */
+.tela {
+  display: none;
+  width: 100%;
+}
+
+.tela.ativa {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
 }
 
-h1 {
-  font-size: clamp(2rem, 6vw, 4rem);
-  text-transform: uppercase;
-  letter-spacing: 3px;
-}
-
-p {
-  line-height: 1.7;
-}
-
-button {
-  padding: 13px 24px;
-  margin: 8px;
-  border: 1px solid #4c321d;
-  background: #49301e;
-  color: #f0dfb8;
-  font-size: 1rem;
-  transition: 0.3s;
-}
-
-button:hover {
-  background: #68472a;
-  transform: scale(1.04);
-}
-
-#pontos-mapa {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin: 35px 0;
-}
-
-#informacoes {
-  min-height: 120px;
-  padding: 20px;
-  border: 1px dashed #65482c;
-  background: #f1dfb455;
-}
-
+.tela[hidden],
 [hidden] {
   display: none !important;
 }
 
-@media (max-width: 600px) {
-  #abertura,
-  #mapa {
-    min-height: 80vh;
-    padding: 35px 16px;
+/* ABERTURA */
+.abertura {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 30px 20px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  background:
+    radial-gradient(ellipse at center, transparent 30%, #4b301d88 100%),
+    repeating-linear-gradient(
+      12deg,
+      transparent 0,
+      transparent 45px,
+      #72533312 46px,
+      transparent 48px
+    ),
+    linear-gradient(135deg, #ead9b5, #c7a879, #e7d2a6);
+
+  border: 12px double #6e4d2d;
+  box-shadow: inset 0 0 80px #65452666;
+}
+
+.conteudo-abertura {
+  width: min(100%, 750px);
+  padding: 30px 10px;
+}
+
+.pequeno-titulo {
+  font-size: 0.9rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #73502f;
+}
+
+.frase-abertura {
+  max-width: 700px;
+  margin: 25px auto 35px;
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  line-height: 1.2;
+  font-style: italic;
+  text-shadow: 1px 2px 2px #8c704a55;
+}
+
+.botao-magico,
+.botao-fechar {
+  padding: 15px 30px;
+  border: 1px solid #382719;
+  background: #49301e;
+  color: #f0dfb8;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.botao-magico:hover,
+.botao-fechar:hover {
+  background: #68472a;
+  transform: scale(1.04);
+}
+
+.instrucao {
+  margin-top: 25px;
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+/* TRANSIÇÃO */
+.transicao {
+  min-height: 100vh;
+  min-height: 100svh;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+
+  background:
+    radial-gradient(ellipse at center, #e8d4a8, #8b6944);
+}
+
+.pergaminho-transicao {
+  width: min(100%, 650px);
+  padding: 60px 20px;
+  border: 8px double #6e4d2d;
+  background: #e4d0a5;
+  box-shadow: 0 0 35px #0008;
+  font-size: 1.2rem;
+  font-style: italic;
+}
+
+.trilha-pegadas {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 35px;
+}
+
+.trilha-pegadas span {
+  display: inline-block;
+  font-size: 1.7rem;
+  opacity: 0;
+  animation: passos 2.5s infinite;
+}
+
+.trilha-pegadas span:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.trilha-pegadas span:nth-child(3) {
+  animation-delay: 0.8s;
+}
+
+.trilha-pegadas span:nth-child(4) {
+  animation-delay: 1.2s;
+}
+
+.trilha-pegadas span:nth-child(5) {
+  animation-delay: 1.6s;
+}
+
+@keyframes passos {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) rotate(-20deg);
+  }
+  35% {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px) rotate(20deg);
+  }
+}
+
+/* CONVITE */
+.convite-principal {
+  min-height: 100vh;
+  padding: 35px 18px;
+  justify-content: center;
+  align-items: flex-start;
+
+  background:
+    radial-gradient(ellipse at center, #705338, #211a16);
+}
+
+.pergaminho {
+  width: min(100%, 850px);
+  padding: clamp(25px, 5vw, 55px);
+  text-align: center;
+
+  background:
+    radial-gradient(ellipse at center, transparent 40%, #80613b44 100%),
+    linear-gradient(135deg, #e8d4a8, #c9aa76, #e4d0a5);
+
+  border: 12px double #6e4d2d;
+  box-shadow: 0 0 35px #0009;
+}
+
+.identificacao {
+  font-style: italic;
+  letter-spacing: 1px;
+}
+
+h1 {
+  margin: 20px 0;
+  font-size: clamp(2rem, 6vw, 3.8rem);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+.divisor-decorativo {
+  margin: 20px 0;
+  color: #76512e;
+}
+
+.apresentacao {
+  margin-bottom: 5px;
+}
+
+.idade {
+  margin: 5px 0;
+  font-size: 1.8rem;
+  font-weight: normal;
+}
+
+.nome-aniversariante {
+  margin: 10px 0 25px;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-style: italic;
+}
+
+.ilustracao-mapa {
+  margin: 30px 0;
+  padding: 25px 10px;
+  border-top: 1px dashed #65482c;
+  border-bottom: 1px dashed #65482c;
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+.ilustracao-mapa span {
+  display: block;
+  margin-top: 12px;
+  letter-spacing: 5px;
+}
+
+.detalhes-festa {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin: 35px 0;
+}
+
+.detalhe {
+  padding: 15px 8px;
+  border: 1px dashed #80613b;
+  background: #f1dfb433;
+}
+
+.simbolo {
+  font-size: 1.3rem;
+}
+
+.detalhe h3 {
+  margin: 10px 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.detalhe p {
+  margin: 7px 0;
+  line-height: 1.5;
+}
+
+.link-localizacao {
+  display: inline-block;
+  margin-top: 12px;
+  color: #49301e;
+  font-weight: bold;
+}
+
+.rodape-convite {
+  margin-top: 35px;
+  line-height: 1.7;
+}
+
+.frase-final {
+  font-size: 1.4rem;
+  font-style: italic;
+}
+
+.botao-fechar {
+  margin-top: 20px;
+}
+
+/* CELULAR */
+@media (max-width: 650px) {
+  .abertura {
+    border-width: 7px;
   }
 
-  #pontos-mapa {
-    flex-direction: column;
+  .detalhes-festa {
+    grid-template-columns: 1fr;
+  }
+
+  .convite-principal {
+    padding: 15px 10px;
+  }
+
+  .pergaminho {
+    padding: 28px 18px;
+    border-width: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
