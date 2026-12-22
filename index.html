@@ -9,8 +9,8 @@
   <title>Natasha | 24 anos</title>
   <meta name="description" content="Você está convidado para uma noite mágica.">
 
-  <link rel="stylesheet" href="style.css?v=9">
-  <script src="script.js?v=6" defer></script>
+  <link rel="stylesheet" href="style.css?v=10">
+  <script src="script.js?v=10" defer></script>
 </head>
 
 <body>
@@ -44,9 +44,9 @@
       hidden
     >
 
-      <!-- CONTEÚDO QUE SERÁ REVELADO -->
       <div class="pergaminho">
 
+        <!-- CABEÇALHO -->
         <header class="cabecalho-ilustrado">
           <div class="cabecalho-convite">
 
@@ -71,13 +71,14 @@
           </div>
         </header>
 
+        <!-- CONTINUAÇÃO DO MAPA -->
         <div class="corpo-mapa">
 
           <div class="mensagem-central">
             <p>✦ Uma jornada especial nos aguarda ✦</p>
           </div>
 
-          <!-- INFORMAÇÕES -->
+          <!-- INFORMAÇÕES DA FESTA -->
           <section class="detalhes-festa" aria-label="Informações da festa">
 
             <article class="detalhe">
@@ -162,6 +163,15 @@
             </p>
 
             <button
+              id="controle-musica"
+              class="controle-musica"
+              type="button"
+              aria-pressed="true"
+            >
+              Pausar música
+            </button>
+
+            <button
               id="fechar-mapa"
               class="botao-fechar"
               type="button"
@@ -174,10 +184,7 @@
         </div>
       </div>
 
-      <!--
-        CAPA DIVIDIDA EM DOIS PAINÉIS.
-        Os dois painéis usam a mesma imagem original.
-      -->
+      <!-- CAPA DIVIDIDA EM DOIS PAINÉIS -->
       <div class="dobras-mapa" aria-hidden="true">
         <div class="painel-mapa painel-esquerdo"></div>
         <div class="painel-mapa painel-direito"></div>
@@ -186,5 +193,14 @@
     </section>
 
   </main>
+
+  <!-- MÚSICA TEMA -->
+  <audio
+    id="tema-harry-potter"
+    src="Harry%20Potter.mp3"
+    preload="auto"
+    loop
+  ></audio>
+
 </body>
 </html>
