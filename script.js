@@ -1,49 +1,130 @@
 
 document.addEventListener("DOMContentLoaded", function () {
   const abertura = document.getElementById("abertura");
-  const transicao = document.getElementById("transicao");
   const mapa = document.getElementById("mapa");
 
   const botaoAbrir = document.getElementById("abrir-mapa");
   const botaoFechar = document.getElementById("fechar-mapa");
 
-  let temporizador = null;
+  const movimentoReduzido = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
 
-  function mostrarTela(telaEscolhida) {
-    const telas = [abertura, transicao, mapa];
+  let temporizadores = [];
+  let animando = false;
 
-    telas.forEach(function (tela) {
-      const deveMostrar = tela === telaEscolhida;
+  const TEMPO_ABERTURA = 1700;
+  const TEMPO_PEGADAS = 3200;
+  const TEMPO_FECHAMENTO = 1700;
 
-      tela.hidden = !deveMostrar;
-      tela.classList.toggle("ativa", deveMostrar);
-      tela.setAttribute("aria-hidden", String(!deveMostrar));
-    });
+  function limparTemporizadores() {
+    temporizadores.forEach(clearTimeout);
+    temporizadores = [];
+  }
+
+  function agendar(callback, tempo) {
+    const temporizador = setTimeout(callback, tempo);
+    temporizadores.push(temporizador);
+  }
+
+  function mostrarAbertura() {
+    abertura.hidden = false;
+    abertura.classList.add("ativa");
+
+    mapa.hidden = true;
+    mapa.classList.remove("ativa");
+    mapa.classList.remove(
+      "abrindo",
+      "fechando",
+      "conteudo-revelado",
+      "mostrando-pegadas"
+    );
 
     window.scrollTo(0, 0);
   }
 
   function abrirMapa() {
-    clearTimeout(temporizador);
+    if (animando) return;
 
-    mostrarTela(transicao);
+    animando = true;
+    limparTemporizadores();
 
-    temporizador = setTimeout(function () {
-      mostrarTela(mapa);
-      temporizador = null;
-    }, 3000);
+    mapa.hidden = false;
+    mapa.classList.add("ativa");
+
+    abertura.hidden = true;
+    abertura.classList.remove("ativa");
+
+    mapa.classList.remove(
+      "fechando",
+      "conteudo-revelado",
+      "mostrando-pegadas"
+    );
+
+    // Reinicia a animação da capa.
+    void mapa.offsetWidth;
+
+    if (movimentoReduzido.matches) {
+      mapa.classList.add("conteudo-revelado");
+      animando = false;
+      return;
+    }
+
+    // Desdobra a imagem do mapa fechado.
+    mapa.classList.add("abrindo");
+
+    // Depois da abertura, as pegadas percorrem o mapa.
+    agendar(function () {
+      mapa.classList.remove("abrindo");
+      mapa.classList.add("mostrando-pegadas");
+    }, TEMPO_ABERTURA);
+
+    // Revela o convite depois do percurso das pegadas.
+    agendar(function () {
+      mapa.classList.remove("mostrando-pegadas");
+      mapa.classList.add("conteudo-revelado");
+      animando = false;
+    }, TEMPO_ABERTURA + TEMPO_PEGADAS);
+
+    window.scrollTo(0, 0);
   }
 
   function fecharMapa() {
-    clearTimeout(temporizador);
-    temporizador = null;
+    if (animando) return;
 
-    mostrarTela(abertura);
+    animando = true;
+    limparTemporizadores();
+
+    if (movimentoReduzido.matches) {
+      mostrarAbertura();
+      animando = false;
+      return;
+    }
+
+    // Primeiro desaparecem as informações e as pegadas.
+    mapa.classList.remove(
+      "conteudo-revelado",
+      "mostrando-pegadas",
+      "abrindo"
+    );
+
+    // Reinicia a camada para executar a animação inversa.
+    void mapa.offsetWidth;
+
+    // O mapa fechado volta a aparecer.
+    mapa.classList.add("fechando");
+
+    agendar(function () {
+      mostrarAbertura();
+      animando = false;
+    }, TEMPO_FECHAMENTO);
+
+    window.scrollTo(0, 0);
   }
 
   botaoAbrir.addEventListener("click", abrirMapa);
   botaoFechar.addEventListener("click", fecharMapa);
 
-  // Garante que o site sempre comece na tela inicial.
-  mostrarTela(abertura);
+  // O convite sempre começa fechado.
+  mostrarAbertura();
 });
