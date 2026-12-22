@@ -233,18 +233,25 @@ button {
     radial-gradient(ellipse at center, #735438, #17120f);
 }
 
+/* MAPA ILUSTRADO */
+
 .pergaminho {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   width: min(100%, 900px);
-  padding: clamp(25px, 5vw, 60px);
+  padding: clamp(180px, 22vw, 240px) clamp(25px, 5vw, 60px) 60px;
   text-align: center;
-  border: 12px double #684929;
+  border: none;
   box-shadow:
     0 0 0 5px #2b1d13,
-    0 0 40px #000b,
-    inset 0 0 65px #805b3266;
+    0 0 40px #000b;
+
+  background-color: #d9ad6c;
+  background-image: url("mapa-fundo.png");
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 100% 100%;
 }
 
 /* DETALHES DE TINTA NAS BORDAS */
@@ -305,10 +312,17 @@ h1 {
 }
 
 .nome-aniversariante {
+  display: inline-block;
   margin: 12px 0 30px;
+  padding: 15px 30px;
+  color: #f2dfb8;
+  background: #70251d;
+  border: 3px double #d7b879;
+  border-radius: 8px;
   font-size: clamp(2rem, 5vw, 3.3rem);
   font-style: italic;
   font-weight: normal;
+  box-shadow: 0 4px 8px #4a281e66;
 }
 
 /* ÁREA ILUSTRATIVA DO MAPA */
@@ -354,7 +368,7 @@ h1 {
   border: 1px solid #80613b99;
   outline: 1px dashed #80613b66;
   outline-offset: 5px;
-  background: #f1dfb433;
+  background: #f1dfb4dd;
 }
 
 .simbolo {
@@ -378,10 +392,18 @@ h1 {
 .link-localizacao {
   display: inline-block;
   margin-top: 15px;
-  color: #49301e;
+  padding: 8px 12px;
+  color: #f2dfb8;
+  background: #70251d;
+  border: 1px solid #4d211b;
+  border-radius: 20px;
   font-weight: bold;
-  text-decoration-style: dotted;
-  text-underline-offset: 4px;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.link-localizacao:hover {
+  background: #913c2c;
 }
 
 /* RODAPÉ */
@@ -423,12 +445,22 @@ h1 {
   }
 
   .pergaminho {
-    padding: 30px 20px;
-    border-width: 7px;
+    padding: 145px 20px 35px;
+    border-width: 0;
+    background-size: 100% 100%;
+  }
+
+  .nome-aniversariante {
+    padding: 12px 15px;
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
   }
 
   .detalhe {
     padding: 20px 15px;
+  }
+
+  .h1 {
+    letter-spacing: 1px;
   }
 }
 
