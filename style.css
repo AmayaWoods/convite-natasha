@@ -15,7 +15,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: #17120f;
+  background: #211813;
   color: #493522;
   font-family: Georgia, "Times New Roman", serif;
 }
@@ -39,7 +39,7 @@ button {
 }
 
 /* ========================================
-   ABERTURA - MAPA FECHADO
+   CAPA INICIAL
 ======================================== */
 
 .abertura {
@@ -48,84 +48,61 @@ button {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 20px;
+  padding: 22px 16px;
   background:
-    radial-gradient(ellipse at center, #493426, #211813 70%, #120e0c);
+    radial-gradient(ellipse at center, #493426, #211813 72%, #120e0c);
 }
 
 .capa-inicial {
-  position: relative;
-  width: min(100%, 650px);
-  min-height: min(88vh, 850px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.imagem-capa {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 15px 24px #0009);
-}
-
-.conteudo-abertura {
-  position: relative;
-  z-index: 1;
-  width: 80%;
-  margin-top: 10%;
+  width: min(100%, 440px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
-  gap: 18px;
+  gap: 20px;
 }
 
-.frase-abertura {
-  max-width: 540px;
-  margin: 0;
-  color: #4b271b;
-  font-size: clamp(1.35rem, 5vw, 2.5rem);
-  font-style: italic;
-  line-height: 1.2;
-  text-shadow: 0 1px 2px #f2d9a8;
+.imagem-capa {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 72vh;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.55));
 }
 
 .botao-magico {
-  padding: 12px 24px;
+  padding: 13px 28px;
   border: 1px solid #c5a16a;
-  border-radius: 2px;
+  border-radius: 3px;
   background: linear-gradient(145deg, #762d27, #4b1918);
   color: #f2dfbd;
-  letter-spacing: 1.3px;
+  font-size: 0.88rem;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
-  font-size: 0.8rem;
-  box-shadow: 0 5px 15px #0007;
-  transition: transform 0.25s, filter 0.25s;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s, filter 0.2s;
 }
 
 .botao-magico:hover {
   transform: translateY(-2px);
-  filter: brightness(1.15);
+  filter: brightness(1.12);
 }
 
-.instrucao {
-  margin: 0;
-  color: #593521;
-  font-size: 0.82rem;
-  font-style: italic;
+.botao-magico:focus-visible,
+.botao-fechar:focus-visible,
+.link-localizacao:focus-visible {
+  outline: 3px solid #d8b875;
+  outline-offset: 4px;
 }
 
 /* ========================================
-   MAPA ABERTO
+   CONVITE ABERTO
 ======================================== */
 
 .convite-principal {
   position: relative;
   min-height: 100vh;
-  padding: 20px 12px 40px;
+  padding: 18px 12px 35px;
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -142,41 +119,40 @@ button {
   overflow: hidden;
   background: #dfc18b;
   border: 7px double #634526;
-  box-shadow: 0 15px 45px #0009;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.55);
 }
 
 /* ========================================
-   CABEÇALHO
+   CABEÇALHO ILUSTRADO
 ======================================== */
 
 .cabecalho-ilustrado {
-  position: relative;
   width: 100%;
   aspect-ratio: 2 / 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   background-image: url("mapa-fundo.png");
   background-size: 100% 100%;
   background-position: center top;
   background-repeat: no-repeat;
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }
 
 .cabecalho-convite {
   width: 100%;
-  padding: 29% 8% 8%;
+  padding: 27% 8% 8%;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   color: #452719;
-  text-shadow: 0 1px 1px rgba(255, 235, 196, 0.5);
+  text-shadow: 0 1px 2px rgba(255, 235, 196, 0.55);
 }
 
 .identificacao {
   max-width: 85%;
   margin: 0 0 13px;
-  font-size: clamp(0.75rem, 2vw, 1.05rem);
+  font-size: clamp(0.8rem, 2vw, 1.05rem);
   letter-spacing: 1px;
   font-style: italic;
 }
@@ -222,7 +198,7 @@ button {
   color: #f2dfbd;
   border-top: 2px solid #c3a16b;
   border-bottom: 2px solid #c3a16b;
-  box-shadow: 0 4px 8px #31170d59;
+  box-shadow: 0 4px 8px rgba(49, 23, 13, 0.35);
   font-size: clamp(1.1rem, 3.8vw, 2rem);
   font-style: italic;
 }
@@ -261,27 +237,14 @@ button {
   background-repeat: repeat-y;
 }
 
-/* Limpa estilos antigos de cartões */
-
-.mensagem-central,
-.detalhes-festa,
-.detalhe,
-.dress-code,
-.rodape-convite {
-  background: transparent !important;
-  box-shadow: none !important;
-  border: 0 !important;
-  outline: 0 !important;
-}
-
 /* ========================================
    MENSAGEM CENTRAL
 ======================================== */
 
 .mensagem-central {
   max-width: 620px;
-  margin: 0 auto 28px;
-  padding: 20px 10px;
+  margin: 0 auto 22px;
+  padding: 17px 10px;
   text-align: center;
   color: #563321;
 }
@@ -295,30 +258,28 @@ button {
 }
 
 /* ========================================
-   DATA, HORÁRIO E LOCAL
+   INFORMAÇÕES DA FESTA
 ======================================== */
 
 .detalhes-festa {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0;
   width: 100%;
   max-width: 650px;
   margin: 0 auto;
-  padding: 0 8px;
 }
 
 .detalhe {
   width: 100%;
-  padding: 22px 10px;
+  padding: 20px 12px;
   text-align: center;
   color: #4b3020;
-  border-bottom: 1px solid rgba(92, 54, 30, 0.35) !important;
+  border-bottom: 1px solid rgba(92, 54, 30, 0.35);
 }
 
 .detalhe:last-child {
-  border-bottom: 0 !important;
+  border-bottom: 0;
 }
 
 .simbolo {
@@ -348,7 +309,7 @@ button {
 }
 
 /* ========================================
-   LINK DE LOCALIZAÇÃO
+   LINK DO MAPA
 ======================================== */
 
 .link-localizacao {
@@ -361,7 +322,6 @@ button {
   font-size: 0.95rem;
   font-style: italic;
   font-weight: bold;
-  transition: color 0.2s;
 }
 
 .link-localizacao:hover {
@@ -375,25 +335,16 @@ button {
 .dress-code {
   width: 100%;
   max-width: 650px;
-  margin: 20px auto 25px;
-  padding: 22px 18px;
+  margin: 18px auto 24px;
+  padding: 20px 18px;
   text-align: center;
   color: #4b3020;
-
-  /* Fundo de pergaminho suave, sem cartão moderno */
-  background:
-    linear-gradient(
-      180deg,
-      rgba(225, 194, 139, 0.88),
-      rgba(236, 211, 164, 0.88),
-      rgba(225, 194, 139, 0.88)
-    ) !important;
-
-  border-top: 1px solid rgba(105, 62, 34, 0.55) !important;
-  border-bottom: 1px solid rgba(105, 62, 34, 0.55) !important;
+  background: rgba(235, 211, 168, 0.72);
+  border-top: 1px solid rgba(105, 62, 34, 0.5);
+  border-bottom: 1px solid rgba(105, 62, 34, 0.5);
 }
 
-.ornamento-dress-code {
+.ornamento {
   margin: 5px 0 14px;
   color: #762d27;
   font-size: 0.95rem;
@@ -424,14 +375,14 @@ button {
   line-height: 1.6;
 }
 
-.dress-code .casas-hogwarts {
+.casas-hogwarts {
   color: #70251d;
   font-weight: bold;
   line-height: 1.7;
 }
 
-.dress-code .frase-dress-code {
-  margin-top: 14px;
+.frase-dress-code {
+  margin-top: 14px !important;
   font-style: italic;
 }
 
@@ -441,7 +392,7 @@ button {
 
 .rodape-convite {
   max-width: 600px;
-  margin: 20px auto 0;
+  margin: 18px auto 0;
   padding: 20px 12px 12px;
   text-align: center;
   color: #4b3020;
@@ -464,7 +415,7 @@ button {
 }
 
 /* ========================================
-   BOTÃO MALFEITO, FEITO
+   BOTÃO DE FECHAMENTO
 ======================================== */
 
 .botao-fechar {
@@ -478,7 +429,7 @@ button {
   letter-spacing: 1.2px;
   font-style: italic;
   box-shadow: 0 4px 10px rgba(49, 23, 13, 0.25);
-  transition: background 0.25s, transform 0.25s;
+  transition: background 0.2s, transform 0.2s;
 }
 
 .botao-fechar:hover {
@@ -487,148 +438,111 @@ button {
 }
 
 /* ========================================
-   CAPA SOBRE O MAPA ABERTO
+   PAINÉIS DA CAPA FECHADA
 ======================================== */
 
-.mapa-fechado-camada {
+.dobras-mapa {
   position: absolute;
-  z-index: 10;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background:
-    radial-gradient(ellipse at center, #493426, #211813 70%, #120e0c);
-  perspective: 1400px;
-  transform-origin: center top;
-}
-
-.imagem-mapa-fechado {
-  display: block;
-  width: min(100%, 720px);
-  max-height: 88vh;
-  object-fit: contain;
-  filter: drop-shadow(0 15px 22px #000a);
-}
-
-/* ========================================
-   ANIMAÇÃO DE ABERTURA E FECHAMENTO
-======================================== */
-
-.pergaminho {
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 0.9s ease, transform 0.9s ease;
-}
-
-.convite-principal.conteudo-revelado .pergaminho {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.convite-principal.abrindo .mapa-fechado-camada {
-  animation: desdobrarMapa 1.7s ease-in-out forwards;
-}
-
-@keyframes desdobrarMapa {
-  0% {
-    opacity: 1;
-    transform: rotateX(0deg) scale(1);
-  }
-  45% {
-    opacity: 1;
-    transform: rotateX(-35deg) scale(0.98);
-  }
-  100% {
-    opacity: 0;
-    transform: rotateX(-90deg) scale(0.92);
-    visibility: hidden;
-  }
-}
-
-.convite-principal.fechando .mapa-fechado-camada {
-  animation: recolherMapa 1.7s ease-in-out forwards;
-}
-
-@keyframes recolherMapa {
-  0% {
-    opacity: 0;
-    transform: rotateX(-90deg) scale(0.92);
-    visibility: visible;
-  }
-  55% {
-    opacity: 1;
-    transform: rotateX(-35deg) scale(0.98);
-  }
-  100% {
-    opacity: 1;
-    transform: rotateX(0deg) scale(1);
-    visibility: visible;
-  }
-}
-
-/* ========================================
-   PEGADAS
-======================================== */
-
-.pegadas-mapa {
-  position: absolute;
-  z-index: 12;
-  top: 20%;
-  left: 5%;
-  width: 90%;
-  height: 55%;
+  z-index: 5;
+  inset: 18px 12px 35px;
+  width: min(calc(100% - 24px), 900px);
+  margin: 0 auto;
+  perspective: 1800px;
   pointer-events: none;
-  opacity: 0;
 }
 
-.pegadas-mapa span {
+.painel-mapa {
   position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background-image: url("Mapa-fechado.png");
+  background-repeat: no-repeat;
+  background-size: 200% 100%;
+  background-color: #c99b5f;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform;
+}
+
+.painel-esquerdo {
+  left: 0;
+  background-position: left center;
+  transform-origin: right center;
+  border-right: 1px solid rgba(61, 29, 15, 0.45);
+  box-shadow: inset -9px 0 12px -12px #1b0e08;
+}
+
+.painel-direito {
+  right: 0;
+  background-position: right center;
+  transform-origin: left center;
+  border-left: 1px solid rgba(61, 29, 15, 0.45);
+  box-shadow: inset 9px 0 12px -12px #1b0e08;
+}
+
+/* A capa fica sobre o convite antes da abertura. */
+.convite-principal .dobras-mapa {
   display: block;
-  font-size: clamp(1.1rem, 3vw, 1.8rem);
-  opacity: 0;
-  filter: sepia(1) brightness(0.55);
 }
 
-.pegadas-mapa span:nth-child(1) { top: 75%; left: 2%; }
-.pegadas-mapa span:nth-child(2) { top: 63%; left: 14%; }
-.pegadas-mapa span:nth-child(3) { top: 49%; left: 27%; }
-.pegadas-mapa span:nth-child(4) { top: 55%; left: 41%; }
-.pegadas-mapa span:nth-child(5) { top: 35%; left: 54%; }
-.pegadas-mapa span:nth-child(6) { top: 22%; left: 67%; }
-.pegadas-mapa span:nth-child(7) { top: 30%; left: 80%; }
-.pegadas-mapa span:nth-child(8) { top: 12%; left: 93%; }
+/* ========================================
+   ANIMAÇÃO DE ABERTURA
+======================================== */
 
-.convite-principal.mostrando-pegadas .pegadas-mapa {
-  opacity: 1;
+.convite-principal.abrindo .painel-esquerdo {
+  animation: abrirPainelEsquerdo 1.35s cubic-bezier(0.55, 0.05, 0.35, 1) forwards;
 }
 
-.convite-principal.mostrando-pegadas .pegadas-mapa span {
-  animation: caminharPegadas 3.2s ease-in-out forwards;
+.convite-principal.abrindo .painel-direito {
+  animation: abrirPainelDireito 1.35s cubic-bezier(0.55, 0.05, 0.35, 1) forwards;
 }
 
-.convite-principal.mostrando-pegadas .pegadas-mapa span:nth-child(1) { animation-delay: 0s; }
-.convite-principal.mostrando-pegadas .pegadas-mapa span:nth-child(2) { animation-delay: 0.35s; }
-.convite-principal.mostrando-pegadas .pegadas-mapa span:nth-child(3) { animation-delay: 0.7s; }
-.convite-principal.mostrando-pegadas .pegadas-mapa span:nth-child(4) { animation-delay: 1.05s; }
-.convite-principal.mostrando-pegadas .pegadas-mapa span:nth-child(5) { animation-delay: 1.4s; }
-.convite-principal.mostrando-pegadas .pegadas-mapa span:nth-child(6) { animation-delay: 1.75s; }
-.convite-principal.mostrando-pegadas .pegadas-mapa span:nth-child(7) { animation-delay: 2.1s; }
-.convite-principal.mostrando-pegadas .pegadas-mapa span:nth-child(8) { animation-delay: 2.45s; }
-
-@keyframes caminharPegadas {
-  0% {
-    opacity: 0;
-    transform: scale(0.5) rotate(-20deg);
+@keyframes abrirPainelEsquerdo {
+  from {
+    transform: rotateY(0deg);
   }
-  30%, 70% {
-    opacity: 0.8;
-    transform: scale(1) rotate(0deg);
+  to {
+    transform: rotateY(-105deg);
   }
-  100% {
-    opacity: 0;
-    transform: scale(0.7) rotate(20deg);
+}
+
+@keyframes abrirPainelDireito {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(105deg);
+  }
+}
+
+/* ========================================
+   ANIMAÇÃO DE FECHAMENTO
+======================================== */
+
+.convite-principal.fechando .painel-esquerdo {
+  animation: fecharPainelEsquerdo 1.35s cubic-bezier(0.55, 0.05, 0.35, 1) forwards;
+}
+
+.convite-principal.fechando .painel-direito {
+  animation: fecharPainelDireito 1.35s cubic-bezier(0.55, 0.05, 0.35, 1) forwards;
+}
+
+@keyframes fecharPainelEsquerdo {
+  from {
+    transform: rotateY(-105deg);
+  }
+  to {
+    transform: rotateY(0deg);
+  }
+}
+
+@keyframes fecharPainelDireito {
+  from {
+    transform: rotateY(105deg);
+  }
+  to {
+    transform: rotateY(0deg);
   }
 }
 
@@ -637,6 +551,19 @@ button {
 ======================================== */
 
 @media (max-width: 650px) {
+  .abertura {
+    padding: 15px 10px;
+  }
+
+  .capa-inicial {
+    width: min(100%, 440px);
+    gap: 16px;
+  }
+
+  .imagem-capa {
+    max-height: 70vh;
+  }
+
   .convite-principal {
     padding: 8px 5px 25px;
   }
@@ -685,20 +612,16 @@ button {
     padding-top: 12px;
   }
 
-  .capa-inicial {
-    min-height: 78vh;
-  }
-
-  .conteudo-abertura {
-    width: 76%;
-    margin-top: 12%;
-    gap: 13px;
+  .dobras-mapa {
+    inset: 8px 5px 25px;
+    width: calc(100% - 10px);
   }
 }
 
 @media (max-width: 380px) {
-  .frase-abertura {
-    font-size: 1.35rem;
+  .botao-magico {
+    padding: 11px 20px;
+    font-size: 0.78rem;
   }
 
   .cabecalho-convite h1 {
