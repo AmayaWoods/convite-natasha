@@ -9,8 +9,8 @@
   <title>Natasha | 24 anos</title>
   <meta name="description" content="Você está convidado para uma noite mágica.">
 
-  <link rel="stylesheet" href="style.css?v=10">
-  <script src="script.js?v=10" defer></script>
+  <link rel="stylesheet" href="style.css?v=12">
+  <script src="script.js?v=12" defer></script>
 </head>
 
 <body>
@@ -27,11 +27,7 @@
           class="imagem-capa"
         >
 
-        <button
-          id="abrir-mapa"
-          class="botao-magico"
-          type="button"
-        >
+        <button id="abrir-mapa" class="botao-magico" type="button">
           Revelar o mapa
         </button>
 
@@ -50,12 +46,17 @@
 
         <!-- PRIMEIRA PÁGINA -->
         <header class="cabecalho-ilustrado">
-
           <div class="cabecalho-convite">
 
             <p class="identificacao">
               Uma mensagem especial...
             </p>
+
+            <img
+              src="simbolo.png"
+              alt="Símbolo das Relíquias da Morte"
+              class="simbolo-reliquias"
+            >
 
             <h1>Você está convidado!</h1>
 
@@ -69,7 +70,6 @@
 
             <h2 class="idade">24 anos de</h2>
 
-            <!-- BANDEIRA COM O NOME -->
             <img
               src="nome.png"
               alt="Natasha Agostini"
@@ -87,10 +87,7 @@
           </div>
 
           <!-- INFORMAÇÕES DA FESTA -->
-          <section
-            class="detalhes-festa"
-            aria-label="Informações da festa"
-          >
+          <section class="detalhes-festa" aria-label="Informações da festa">
 
             <article class="detalhe">
               <span class="simbolo" aria-hidden="true">✧</span>
@@ -131,18 +128,13 @@
           </section>
 
           <!-- DRESS CODE -->
-          <section
-            class="dress-code"
-            aria-label="Código de vestimenta"
-          >
+          <section class="dress-code" aria-label="Código de vestimenta">
 
             <div class="ornamento" aria-hidden="true">
               ✦ ─────── ✧ ─────── ✦
             </div>
 
-            <span class="simbolo-dress-code" aria-hidden="true">
-              ♜
-            </span>
+            <span class="simbolo-dress-code" aria-hidden="true">♜</span>
 
             <h3>Dress code: Sua casa em Hogwarts!</h3>
 
@@ -178,11 +170,7 @@
               Esperamos você!
             </p>
 
-            <button
-              id="fechar-mapa"
-              class="botao-fechar"
-              type="button"
-            >
+            <button id="fechar-mapa" class="botao-fechar" type="button">
               Malfeito, feito!
             </button>
 
@@ -193,24 +181,40 @@
 
     </section>
 
-    <!-- CAMADA DA ANIMAÇÃO DA CAPA -->
+    <!-- CAMADA DA ANIMAÇÃO -->
     <div
       id="animacao-abertura"
       class="animacao-abertura"
       aria-hidden="true"
       hidden
     >
+
+      <!-- FUNDO DE PERGAMINHO E PEGADAS -->
+      <div class="fundo-caminhada">
+
+        <span class="pegada pegada-1">👣</span>
+        <span class="pegada pegada-2">👣</span>
+        <span class="pegada pegada-3">👣</span>
+        <span class="pegada pegada-4">👣</span>
+        <span class="pegada pegada-5">👣</span>
+        <span class="pegada pegada-6">👣</span>
+        <span class="pegada pegada-7">👣</span>
+        <span class="pegada pegada-8">👣</span>
+
+      </div>
+
+      <!-- PORTAS DO MAPA -->
       <div class="capa-animada">
 
         <div class="painel-mapa painel-esquerdo"></div>
         <div class="painel-mapa painel-direito"></div>
 
       </div>
+
     </div>
 
   </main>
 
-  <!-- MÚSICA: começa ao clicar em Revelar o mapa -->
   <audio
     id="trilha-sonora"
     src="Harry Potter.mp3"
