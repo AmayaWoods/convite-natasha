@@ -58,7 +58,7 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 22px;
 }
 
 .imagem-capa {
@@ -71,14 +71,15 @@ button {
 }
 
 .botao-magico {
-  padding: 13px 28px;
+  max-width: 100%;
+  padding: 13px 22px;
   border: 1px solid #c5a16a;
   border-radius: 3px;
   background: linear-gradient(145deg, #762d27, #4b1918);
   color: #f2dfbd;
-  font-size: 0.88rem;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
+  font-size: clamp(0.75rem, 2.8vw, 0.9rem);
+  letter-spacing: 1px;
+  text-align: center;
   box-shadow: 0 5px 14px rgba(0, 0, 0, 0.4);
   transition: transform 0.2s, filter 0.2s;
 }
@@ -90,7 +91,6 @@ button {
 
 .botao-magico:focus-visible,
 .botao-fechar:focus-visible,
-.controle-musica:focus-visible,
 .link-localizacao:focus-visible {
   outline: 3px solid #d8b875;
   outline-offset: 4px;
@@ -124,7 +124,7 @@ button {
 }
 
 /* ========================================
-   CABEÇALHO ILUSTRADO
+   PRIMEIRA PÁGINA
 ======================================== */
 
 .cabecalho-ilustrado {
@@ -141,7 +141,7 @@ button {
 
 .cabecalho-convite {
   width: 100%;
-  padding: 27% 8% 8%;
+  padding: 31% 8% 8%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -151,23 +151,23 @@ button {
 }
 
 .identificacao {
-  max-width: 85%;
-  margin: 0 0 13px;
+  max-width: 82%;
+  margin: 0 0 10px;
   font-size: clamp(0.8rem, 2vw, 1.05rem);
   letter-spacing: 1px;
   font-style: italic;
 }
 
 .cabecalho-convite h1 {
-  max-width: 95%;
+  max-width: 88%;
   margin: 0;
-  font-size: clamp(1.55rem, 5vw, 3.2rem);
+  font-size: clamp(1.45rem, 4.5vw, 3rem);
   line-height: 1.15;
   text-transform: uppercase;
 }
 
 .divisor-decorativo {
-  margin: 13px 0;
+  margin: 12px 0;
   color: #762d27;
   font-size: clamp(0.8rem, 2vw, 1.2rem);
   letter-spacing: 2px;
@@ -187,42 +187,65 @@ button {
 }
 
 /* ========================================
-   FAIXA COM NOME
+   ESTANDARTE COM O NOME
 ======================================== */
 
 .faixa-nome {
   position: relative;
-  display: inline-block;
-  max-width: 95%;
-  padding: 12px 30px;
-  background: linear-gradient(180deg, #873b32, #70251d 48%, #521914);
-  color: #f2dfbd;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 90%;
+  min-width: 58%;
+  min-height: 58px;
+  padding: 12px 25px;
+  margin-top: 3px;
+  color: #f5e4c6;
+  background:
+    linear-gradient(
+      180deg,
+      #873b32 0%,
+      #70251d 48%,
+      #521914 100%
+    );
   border-top: 2px solid #c3a16b;
   border-bottom: 2px solid #c3a16b;
-  box-shadow: 0 4px 8px rgba(49, 23, 13, 0.35);
-  font-size: clamp(1.1rem, 3.8vw, 2rem);
+  box-shadow: 0 5px 9px rgba(49, 23, 13, 0.3);
+  font-size: clamp(1.05rem, 3.5vw, 1.9rem);
   font-style: italic;
+  text-align: center;
 }
 
 .faixa-nome::before,
 .faixa-nome::after {
   content: "";
   position: absolute;
-  top: 5px;
+  top: 7px;
   z-index: -1;
-  width: 24px;
-  height: calc(100% - 10px);
+  width: 25px;
+  height: calc(100% - 14px);
   background: #4b1713;
 }
 
 .faixa-nome::before {
-  left: -12px;
-  clip-path: polygon(0 0, 100% 0, 70% 50%, 100% 100%, 0 100%, 25% 50%);
+  left: -13px;
+  clip-path: polygon(
+    0 0, 100% 0, 72% 50%,
+    100% 100%, 0 100%, 25% 50%
+  );
 }
 
 .faixa-nome::after {
-  right: -12px;
-  clip-path: polygon(0 0, 100% 0, 75% 50%, 100% 100%, 0 100%, 30% 50%);
+  right: -13px;
+  clip-path: polygon(
+    0 0, 100% 0, 75% 50%,
+    100% 100%, 0 100%, 30% 50%
+  );
+}
+
+.faixa-nome span {
+  position: relative;
+  z-index: 1;
 }
 
 /* ========================================
@@ -231,7 +254,7 @@ button {
 
 .corpo-mapa {
   position: relative;
-  padding: 20px 7% 35px;
+  padding: 20px 7% 30px;
   background-image: url("mapa-continuacao.png");
   background-size: 100% auto;
   background-position: center top;
@@ -243,18 +266,19 @@ button {
 ======================================== */
 
 .mensagem-central {
-  max-width: 620px;
-  margin: 0 auto 22px;
-  padding: 17px 10px;
+  width: 82%;
+  max-width: 560px;
+  margin: 0 auto 15px;
+  padding: 12px 8px;
   text-align: center;
   color: #563321;
 }
 
 .mensagem-central p {
   margin: 0;
-  font-size: clamp(1rem, 3vw, 1.5rem);
+  font-size: clamp(0.9rem, 2.7vw, 1.35rem);
   font-style: italic;
-  line-height: 1.5;
+  line-height: 1.45;
   text-shadow: 0 1px 2px #f5dfb7;
 }
 
@@ -330,14 +354,14 @@ button {
 }
 
 /* ========================================
-   DRESS CODE - SEM FUNDO DE CARTÃO
+   DRESS CODE
 ======================================== */
 
 .dress-code {
   width: 100%;
   max-width: 650px;
-  margin: 18px auto 24px;
-  padding: 20px 18px;
+  margin: 12px auto 18px;
+  padding: 17px 10px;
   text-align: center;
   color: #4b3020;
   background: transparent;
@@ -346,7 +370,7 @@ button {
 }
 
 .ornamento {
-  margin: 5px 0 14px;
+  margin: 5px 0 13px;
   color: #762d27;
   font-size: 0.95rem;
   letter-spacing: 2px;
@@ -356,37 +380,41 @@ button {
   display: block;
   margin-bottom: 7px;
   color: #762d27;
-  font-size: 1.45rem;
+  font-size: 1.4rem;
 }
 
 .dress-code h3 {
+  width: 88%;
   max-width: 500px;
   margin: 8px auto 13px;
   color: #70251d;
-  font-size: clamp(1.15rem, 3.8vw, 1.55rem);
+  font-size: clamp(1.05rem, 3.4vw, 1.45rem);
   line-height: 1.3;
   font-weight: normal;
   font-style: italic;
-  text-shadow: 0 1px 2px #f5dfb7;
 }
 
 .dress-code p {
-  max-width: 520px;
+  max-width: 500px;
   margin: 10px auto;
-  font-size: clamp(0.95rem, 2.5vw, 1.08rem);
-  line-height: 1.6;
+  font-size: clamp(0.9rem, 2.35vw, 1.05rem);
+  line-height: 1.55;
   text-shadow: 0 1px 2px #f5dfb7;
 }
 
 .casas-hogwarts {
   color: #70251d;
   font-weight: bold;
-  line-height: 1.7;
+  line-height: 1.6;
 }
 
 .frase-dress-code {
-  margin-top: 14px !important;
+  margin-top: 13px !important;
   font-style: italic;
+}
+
+.ornamento-final {
+  margin-top: 16px;
 }
 
 /* ========================================
@@ -395,57 +423,35 @@ button {
 
 .rodape-convite {
   max-width: 600px;
-  margin: 18px auto 0;
-  padding: 20px 12px 12px;
+  margin: 0 auto;
+  padding: 8px 12px 16px;
   text-align: center;
   color: #4b3020;
+  background: transparent;
 }
 
 .rodape-convite > p {
-  max-width: 500px;
-  margin: 10px auto;
-  font-size: clamp(0.95rem, 2.5vw, 1.1rem);
-  line-height: 1.6;
+  max-width: 480px;
+  margin: 8px auto;
+  font-size: clamp(0.9rem, 2.4vw, 1.05rem);
+  line-height: 1.5;
   font-style: italic;
   text-shadow: 0 1px 2px #f5dfb7;
 }
 
 .rodape-convite .frase-final {
-  margin-top: 15px;
+  margin-top: 10px;
   color: #70251d;
-  font-size: clamp(1.3rem, 3.5vw, 1.75rem);
+  font-size: clamp(1.25rem, 3.4vw, 1.7rem);
   font-weight: bold;
 }
 
 /* ========================================
-   CONTROLE DA MÚSICA
-======================================== */
-
-.controle-musica {
-  display: block;
-  margin: 18px auto 0;
-  padding: 8px 14px;
-  color: #70251d;
-  background: transparent;
-  border: 1px solid rgba(112, 37, 29, 0.55);
-  border-radius: 2px;
-  font-size: 0.82rem;
-  font-style: italic;
-  transition: background 0.2s, color 0.2s;
-}
-
-.controle-musica:hover {
-  color: #f2dfbd;
-  background: #70251d;
-}
-
-/* ========================================
-   BOTÃO DE FECHAMENTO
+   BOTÃO MALFEITO, FEITO
 ======================================== */
 
 .botao-fechar {
-  display: block;
-  margin: 18px auto 0;
+  margin-top: 12px;
   padding: 12px 25px;
   background: #70251d;
   color: #f2dfbd;
@@ -464,51 +470,42 @@ button {
 }
 
 /* ========================================
-   PAINÉIS DA CAPA
+   ANIMAÇÃO DO MAPA
+   A capa gira PARA A FRENTE,
+   em direção ao espectador.
 ======================================== */
 
 .dobras-mapa {
   position: fixed;
   z-index: 20;
   inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  perspective: 1800px;
+  perspective: 1400px;
+  perspective-origin: 50% 50%;
   pointer-events: none;
-  background: radial-gradient(
-    ellipse at center,
-    #493426,
-    #211813 75%,
-    #120e0c
-  );
+  background: transparent;
 }
 
 .painel-mapa {
   position: absolute;
   top: 50%;
-  width: min(
-    220px,
-    calc((100vw - 20px) / 2),
-    calc((100svh - 20px) / 3)
-  );
-  aspect-ratio: 1 / 3;
-  height: auto;
+  width: min(18vw, 220px);
+  height: min(78vh, 950px);
+  height: min(78svh, 950px);
   background-image: url("Mapa-fechado.png");
   background-repeat: no-repeat;
   background-size: 200% 100%;
   background-color: #c99b5f;
+  transform-style: preserve-3d;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  transform-style: preserve-3d;
   will-change: transform;
 }
 
 .painel-esquerdo {
   right: 50%;
-  left: auto;
   transform: translateY(-50%) rotateY(0deg);
   transform-origin: right center;
   background-position: left center;
@@ -517,29 +514,27 @@ button {
 
 .painel-direito {
   left: 50%;
-  right: auto;
   transform: translateY(-50%) rotateY(0deg);
   transform-origin: left center;
   background-position: right center;
   border-left: 1px solid rgba(61, 29, 15, 0.45);
 }
 
-/* Quando termina a abertura, os painéis somem. */
+/* A capa desaparece somente depois da abertura completa. */
 .mapa-aberto .dobras-mapa {
   display: none;
 }
 
 /* ========================================
-   ANIMAÇÃO DE ABERTURA
-   As capas se afastam do centro.
+   ABERTURA: PARA A FRENTE
 ======================================== */
 
 .convite-principal.abrindo .painel-esquerdo {
-  animation: abrirPainelEsquerdo 4s cubic-bezier(0.45, 0, 0.25, 1) forwards;
+  animation: abrirPainelEsquerdo 2.6s cubic-bezier(0.45, 0, 0.2, 1) forwards;
 }
 
 .convite-principal.abrindo .painel-direito {
-  animation: abrirPainelDireito 4s cubic-bezier(0.45, 0, 0.25, 1) forwards;
+  animation: abrirPainelDireito 2.6s cubic-bezier(0.45, 0, 0.2, 1) forwards;
 }
 
 @keyframes abrirPainelEsquerdo {
@@ -548,7 +543,7 @@ button {
   }
 
   to {
-    transform: translateY(-50%) rotateY(-115deg);
+    transform: translateY(-50%) rotateY(82deg);
   }
 }
 
@@ -558,38 +553,37 @@ button {
   }
 
   to {
-    transform: translateY(-50%) rotateY(115deg);
+    transform: translateY(-50%) rotateY(-82deg);
   }
 }
 
 /* ========================================
-   POSIÇÃO ABERTA PARA O FECHAMENTO
+   PREPARAÇÃO PARA FECHAR
 ======================================== */
 
 .preparando-fechamento .painel-esquerdo {
-  transform: translateY(-50%) rotateY(-115deg);
+  transform: translateY(-50%) rotateY(82deg);
 }
 
 .preparando-fechamento .painel-direito {
-  transform: translateY(-50%) rotateY(115deg);
+  transform: translateY(-50%) rotateY(-82deg);
 }
 
 /* ========================================
-   ANIMAÇÃO DE FECHAMENTO
-   As capas voltam das laterais ao centro.
+   FECHAMENTO: MOVIMENTO INVERSO
 ======================================== */
 
 .convite-principal.fechando .painel-esquerdo {
-  animation: fecharPainelEsquerdo 4s cubic-bezier(0.45, 0, 0.25, 1) forwards;
+  animation: fecharPainelEsquerdo 2.6s cubic-bezier(0.45, 0, 0.2, 1) forwards;
 }
 
 .convite-principal.fechando .painel-direito {
-  animation: fecharPainelDireito 4s cubic-bezier(0.45, 0, 0.25, 1) forwards;
+  animation: fecharPainelDireito 2.6s cubic-bezier(0.45, 0, 0.2, 1) forwards;
 }
 
 @keyframes fecharPainelEsquerdo {
   from {
-    transform: translateY(-50%) rotateY(-115deg);
+    transform: translateY(-50%) rotateY(82deg);
   }
 
   to {
@@ -599,7 +593,7 @@ button {
 
 @keyframes fecharPainelDireito {
   from {
-    transform: translateY(-50%) rotateY(115deg);
+    transform: translateY(-50%) rotateY(-82deg);
   }
 
   to {
@@ -618,7 +612,7 @@ button {
 
   .capa-inicial {
     width: min(100%, 440px);
-    gap: 16px;
+    gap: 17px;
   }
 
   .imagem-capa {
@@ -634,11 +628,11 @@ button {
   }
 
   .cabecalho-convite {
-    padding-top: 26%;
+    padding: 31% 7% 7%;
   }
 
   .identificacao {
-    margin-bottom: 8px;
+    margin-bottom: 7px;
   }
 
   .divisor-decorativo {
@@ -646,16 +640,18 @@ button {
   }
 
   .faixa-nome {
-    padding: 9px 22px;
+    min-height: 48px;
+    padding: 9px 20px;
   }
 
   .corpo-mapa {
-    padding: 12px 5% 25px;
+    padding: 12px 5% 22px;
   }
 
   .mensagem-central {
-    margin-bottom: 12px;
-    padding: 12px 8px;
+    width: 82%;
+    margin-bottom: 9px;
+    padding: 10px 5px;
   }
 
   .detalhe {
@@ -663,25 +659,30 @@ button {
   }
 
   .dress-code {
-    margin-top: 12px;
-    margin-bottom: 12px;
-    padding: 18px 13px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    padding: 13px 8px;
   }
 
   .rodape-convite {
-    margin-top: 8px;
-    padding-top: 12px;
+    margin-top: 0;
+    padding-top: 5px;
+  }
+
+  .painel-mapa {
+    width: min(18vw, 110px);
+    height: min(78svh, 950px);
   }
 }
 
 @media (max-width: 380px) {
   .botao-magico {
-    padding: 11px 20px;
-    font-size: 0.78rem;
+    padding: 11px 15px;
+    font-size: 0.72rem;
   }
 
   .cabecalho-convite h1 {
-    font-size: 1.35rem;
+    font-size: 1.3rem;
   }
 
   .idade {
@@ -689,12 +690,17 @@ button {
   }
 
   .faixa-nome {
-    font-size: 1rem;
-    padding: 8px 18px;
+    min-height: 43px;
+    font-size: 0.95rem;
+    padding: 8px 16px;
   }
 
   .dress-code p {
-    font-size: 0.92rem;
+    font-size: 0.88rem;
+  }
+
+  .dress-code h3 {
+    font-size: 1rem;
   }
 }
 
