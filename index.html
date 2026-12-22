@@ -9,77 +9,46 @@
   <title>Natasha | 24 anos</title>
   <meta name="description" content="Você está convidado para uma noite mágica.">
 
-  <link rel="stylesheet" href="style.css?v=8">
-  <script src="script.js?v=5" defer></script>
+  <link rel="stylesheet" href="style.css?v=9">
+  <script src="script.js?v=6" defer></script>
 </head>
 
 <body>
   <main id="convite">
 
-    <!-- TELA INICIAL -->
+    <!-- CAPA INICIAL -->
     <section id="abertura" class="tela abertura">
       <div class="capa-inicial">
         <img
           src="Mapa-fechado.png"
-          alt="Mapa do Maroto fechado"
+          alt="Mapa do Maroto fechado, com lacre de Hogwarts"
           class="imagem-capa"
         >
 
-        <div class="conteudo-abertura">
-          <p class="frase-abertura">
-            Juro solenemente não fazer nada de bom.
-          </p>
-
-          <button
-            id="abrir-mapa"
-            class="botao-magico"
-            type="button"
-            aria-label="Abrir o Mapa do Maroto"
-          >
-            Revelar o mapa
-          </button>
-
-          <p class="instrucao">
-            Toque para descobrir o que está escondido...
-          </p>
-        </div>
+        <button
+          id="abrir-mapa"
+          class="botao-magico"
+          type="button"
+          aria-label="Abrir o Mapa do Maroto"
+        >
+          Revelar o mapa
+        </button>
       </div>
     </section>
 
-    <!-- CONVITE -->
+    <!-- CONVITE ABERTO -->
     <section
       id="mapa"
       class="tela convite-principal"
-      hidden
       aria-label="Convite de aniversário de Natasha"
+      hidden
     >
 
-      <!-- CAPA FECHADA SOBRE O MAPA ABERTO -->
-      <div class="mapa-fechado-camada" aria-hidden="true">
-        <img
-          src="Mapa-fechado.png"
-          alt=""
-          class="imagem-mapa-fechado"
-        >
-      </div>
-
-      <!-- PEGADAS -->
-      <div class="pegadas-mapa" aria-hidden="true">
-        <span>👣</span>
-        <span>👣</span>
-        <span>👣</span>
-        <span>👣</span>
-        <span>👣</span>
-        <span>👣</span>
-        <span>👣</span>
-        <span>👣</span>
-      </div>
-
+      <!-- CONTEÚDO QUE SERÁ REVELADO -->
       <div class="pergaminho">
 
-        <!-- CABEÇALHO -->
-        <div class="cabecalho-ilustrado">
-          <header class="cabecalho-convite">
+        <header class="cabecalho-ilustrado">
+          <div class="cabecalho-convite">
 
             <p class="identificacao">
               Uma mensagem especial...
@@ -96,35 +65,34 @@
             <h2 class="idade">24 anos de</h2>
 
             <div class="faixa-nome">
-              <span>Natasha Agostini</span>
+              Natasha Agostini
             </div>
 
-          </header>
-        </div>
+          </div>
+        </header>
 
-        <!-- CORPO -->
         <div class="corpo-mapa">
 
           <div class="mensagem-central">
             <p>✦ Uma jornada especial nos aguarda ✦</p>
           </div>
 
-          <!-- DATA, HORÁRIO E LOCAL -->
+          <!-- INFORMAÇÕES -->
           <section class="detalhes-festa" aria-label="Informações da festa">
 
-            <div class="detalhe">
+            <article class="detalhe">
               <span class="simbolo" aria-hidden="true">✧</span>
               <h3>Data</h3>
               <p>23 de fevereiro de 2027</p>
-            </div>
+            </article>
 
-            <div class="detalhe">
+            <article class="detalhe">
               <span class="simbolo" aria-hidden="true">✧</span>
               <h3>Horário</h3>
               <p>19h</p>
-            </div>
+            </article>
 
-            <div class="detalhe detalhe-local">
+            <article class="detalhe detalhe-local">
               <span class="simbolo" aria-hidden="true">✧</span>
               <h3>Local</h3>
 
@@ -146,22 +114,22 @@
               >
                 Encontrar no mapa ↗
               </a>
-            </div>
+            </article>
 
           </section>
 
           <!-- DRESS CODE -->
           <section class="dress-code" aria-label="Código de vestimenta">
 
-            <div class="ornamento-dress-code" aria-hidden="true">
-              ✦ ───────── ✧ ───────── ✦
+            <div class="ornamento" aria-hidden="true">
+              ✦ ─────── ✧ ─────── ✦
             </div>
 
             <span class="simbolo-dress-code" aria-hidden="true">♜</span>
 
             <h3>Dress code: Sua casa em Hogwarts!</h3>
 
-            <p class="orientacao-dress-code">
+            <p>
               Venha com uma peça preta por baixo ou seu uniforme
               de Hogwarts. Não esqueça de incluir um detalhe
               que represente sua casa!
@@ -175,8 +143,8 @@
               Toda bruxa e todo bruxo tem uma casa para representar!
             </p>
 
-            <div class="ornamento-dress-code" aria-hidden="true">
-              ❧ ───────── ✦ ───────── ❧
+            <div class="ornamento" aria-hidden="true">
+              ❧ ─────── ✦ ─────── ❧
             </div>
 
           </section>
@@ -205,6 +173,16 @@
 
         </div>
       </div>
+
+      <!--
+        CAPA DIVIDIDA EM DOIS PAINÉIS.
+        Os dois painéis usam a mesma imagem original.
+      -->
+      <div class="dobras-mapa" aria-hidden="true">
+        <div class="painel-mapa painel-esquerdo"></div>
+        <div class="painel-mapa painel-direito"></div>
+      </div>
+
     </section>
 
   </main>
