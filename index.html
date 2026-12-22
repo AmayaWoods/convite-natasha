@@ -9,7 +9,7 @@
   <title>Natasha | 24 anos</title>
   <meta name="description" content="Você está convidado para uma noite mágica.">
 
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 
 <body>
@@ -59,86 +59,96 @@
 
     <!-- CONVITE PRINCIPAL -->
     <section id="mapa" class="tela convite-principal" hidden>
+
       <div class="pergaminho">
 
-        <header class="cabecalho-convite">
-          <p class="identificacao">
-            Uma mensagem especial foi encontrada...
-          </p>
+        <!-- PRIMEIRA ILUSTRAÇÃO: CABEÇALHO -->
+        <div class="cabecalho-ilustrado">
+          <header class="cabecalho-convite">
+            <p class="identificacao">
+              Uma mensagem especial foi encontrada...
+            </p>
 
-          <h1>Você está convidado!</h1>
+            <h1>Você está convidado!</h1>
 
-          <div class="divisor-decorativo">
-            ✦ ───────── ✦
-          </div>
+            <div class="divisor-decorativo">
+              ✦ ───────── ✦
+            </div>
 
-          <p class="apresentacao">Para celebrar os</p>
-          <h2 class="idade">24 anos de</h2>
+            <p class="apresentacao">Para celebrar os</p>
 
-          <h2 class="nome-aniversariante">
-            Natasha Agostini
-          </h2>
-        </header>
+            <h2 class="idade">24 anos de</h2>
 
-        <div class="ilustracao-mapa" aria-hidden="true">
-          <p>✦ Uma jornada especial nos aguarda ✦</p>
+            <h2 class="nome-aniversariante">
+              Natasha Agostini
+            </h2>
+          </header>
         </div>
 
-        <section class="detalhes-festa">
+        <!-- SEGUNDA ILUSTRAÇÃO: CONTINUAÇÃO -->
+        <div class="corpo-mapa">
 
-          <div class="detalhe">
-            <span class="simbolo">✦</span>
-            <h3>Data</h3>
-            <p>23 de fevereiro de 2027</p>
+          <div class="ilustracao-mapa" aria-hidden="true">
+            <p>✦ Uma jornada especial nos aguarda ✦</p>
           </div>
 
-          <div class="detalhe">
-            <span class="simbolo">✦</span>
-            <h3>Horário</h3>
-            <p>A confirmar...</p>
-          </div>
+          <!-- INFORMAÇÕES DA FESTA -->
+          <section class="detalhes-festa">
 
-          <div class="detalhe">
-            <span class="simbolo">✦</span>
-            <h3>Local</h3>
-            <p>Associação Atlética da Mueller</p>
-            <p>345, R. Blumenau, 255</p>
-            <p>Centro, Timbó - SC, 89120-000</p>
+            <div class="detalhe">
+              <span class="simbolo">✦</span>
+              <h3>Data</h3>
+              <p>23 de fevereiro de 2027</p>
+            </div>
 
-            <a
-              class="link-localizacao"
-              href="https://maps.app.goo.gl/VTe7DPfsdtySypxz7"
-              target="_blank"
-              rel="noopener noreferrer"
+            <div class="detalhe">
+              <span class="simbolo">✦</span>
+              <h3>Horário</h3>
+              <p>A confirmar...</p>
+            </div>
+
+            <div class="detalhe">
+              <span class="simbolo">✦</span>
+              <h3>Local</h3>
+              <p>Associação Atlética da Mueller</p>
+              <p>345, R. Blumenau, 255</p>
+              <p>Centro, Timbó - SC, 89120-000</p>
+
+              <a
+                class="link-localizacao"
+                href="https://maps.app.goo.gl/VTe7DPfsdtySypxz7"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Encontrar no mapa
+              </a>
+            </div>
+
+          </section>
+
+          <!-- RODAPÉ -->
+          <footer class="rodape-convite">
+            <p>
+              Prepare-se para uma noite de magia,
+              amizade e boas histórias.
+            </p>
+
+            <p class="frase-final">
+              Esperamos você!
+            </p>
+
+            <button
+              id="fechar-mapa"
+              class="botao-fechar"
+              type="button"
             >
-              Encontrar no mapa
-            </a>
-          </div>
+              Malfeito, feito!
+            </button>
+          </footer>
 
-        </section>
-
-        <footer class="rodape-convite">
-          <p>
-            Prepare-se para uma noite de magia,
-            amizade e boas histórias.
-          </p>
-
-          <p class="frase-final">
-            Esperamos você!
-          </p>
-
-          <button
-            id="fechar-mapa"
-            class="botao-fechar"
-            type="button"
-          >
-            Malfeito, feito!
-          </button>
-        </footer>
-
+        </div>
       </div>
     </section>
-
   </main>
 
   <script src="script.js?v=3" defer></script>
