@@ -1,48 +1,37 @@
 
 const abertura = document.getElementById("abertura");
+const transicao = document.getElementById("transicao");
 const mapa = document.getElementById("mapa");
-const botaoAbrir = document.getElementById("abrir-mapa");
-const informacoes = document.getElementById("informacoes");
 
+const botaoAbrir = document.getElementById("abrir-mapa");
+const botaoFechar = document.getElementById("fechar-mapa");
+
+let temporizador;
+
+// Abrir o mapa
 botaoAbrir.addEventListener("click", () => {
   abertura.hidden = true;
-  mapa.hidden = false;
+  mapa.hidden = true;
+  transicao.hidden = false;
+
+  // Aguarda as pegadas percorrerem o mapa
+  temporizador = setTimeout(() => {
+    transicao.hidden = true;
+    mapa.hidden = false;
+  }, 2800);
 });
 
-const detalhes = {
-  aniversario: `
-    <h2>Uma nova aventura!</h2>
-    <p>Natasha Agostini</p>
-    <p>24 anos de histórias e magia!</p>
-  `,
+// Fechar o mapa
+botaoFechar.addEventListener("click", () => {
+  clearTimeout(temporizador);
 
-  data: `
-    <h2>Marque no calendário</h2>
-    <p>23 de fevereiro de 2027</p>
-    <p>O horário será revelado em breve...</p>
-  `,
+  mapa.hidden = true;
+  transicao.hidden = true;
+  abertura.hidden = false;
 
-  local: `
-    <h2>Local da celebração</h2>
-    <p>Associação Atlética da Mueller</p>
-    <p>Rua Blumenau, 255 - Centro</p>
-    <p>Timbó - SC</p>
-    <a href="https://www.google.com/maps/search/?api=1&query=Rua+Blumenau+255+Timb%C3%B3+SC"
-       target="_blank" rel="noopener noreferrer">
-       Ver localização no mapa
-    </a>
-  `,
-
-  rsvp: `
-    <h2>Os preparativos estão em andamento!</h2>
-    <p>Em breve teremos as informações para confirmação de presença.</p>
-    <p>Não desapareça do mapa!</p>
-  `
-};
-
-document.querySelectorAll("#pontos-mapa button").forEach(botao => {
-  botao.addEventListener("click", () => {
-    const informacao = botao.dataset.info;
-    informacoes.innerHTML = detalhes[informacao];
+  // Volta ao início da página
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
   });
 });
