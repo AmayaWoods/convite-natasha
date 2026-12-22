@@ -13,8 +13,8 @@ document.addEventListener("DOMContentLoaded", function () {
     "(prefers-reduced-motion: reduce)"
   );
 
-  const TEMPO_ANIMACAO = movimentoReduzido.matches ? 50 : 3550;
-  const TEMPO_DESAPARECER = movimentoReduzido.matches ? 0 : 450;
+  const TEMPO_ANIMACAO = 3550;
+  const TEMPO_DESAPARECER = 450;
 
   let animando = false;
   let temporizador = null;
@@ -57,23 +57,18 @@ document.addEventListener("DOMContentLoaded", function () {
     void animacao.offsetWidth;
   }
 
-  function finalizarAbertura() {
-    animacao.classList.remove("abrindo");
-    animacao.classList.add("concluida");
+  function esconderAnimacao() {
+    animacao.hidden = true;
 
-    temporizadorFinal = setTimeout(function () {
-      animacao.hidden = true;
+    animacao.classList.remove(
+      "concluida",
+      "abrindo",
+      "fechando",
+      "estado-aberto"
+    );
 
-      animacao.classList.remove(
-        "concluida",
-        "abrindo",
-        "fechando",
-        "estado-aberto"
-      );
-
-      animando = false;
-      temporizadorFinal = null;
-    }, TEMPO_DESAPARECER);
+    animando = false;
+    temporizadorFinal = null;
   }
 
   function abrirMapa() {
@@ -82,13 +77,12 @@ document.addEventListener("DOMContentLoaded", function () {
     animando = true;
     limparTemporizadores();
 
-    // O convite aparece por baixo da capa animada.
+    // O convite fica pronto atrás da animação.
     mapa.hidden = false;
     abertura.hidden = true;
 
     window.scrollTo(0, 0);
 
-    // A música começa no clique do usuário.
     iniciarMusica();
 
     if (movimentoReduzido.matches) {
@@ -99,41 +93,41 @@ document.addEventListener("DOMContentLoaded", function () {
 
     prepararAnimacao();
 
-    // As duas metades começam fechadas, no centro.
+    // As portas abrem para fora.
     animacao.classList.add("abrindo");
 
     temporizador = setTimeout(function () {
-      finalizarAbertura();
+      animacao.classList.remove("abrindo");
+      animacao.classList.add("concluida");
+
+      temporizadorFinal = setTimeout(
+        esconderAnimacao,
+        TEMPO_DESAPARECER
+      );
+
       temporizador = null;
     }, TEMPO_ANIMACAO);
   }
 
   function finalizarFechamento() {
+    // A capa inicial aparece atrás das portas já fechadas.
+    mapa.hidden = true;
+    abertura.hidden = false;
+
+    window.scrollTo(0, 0);
+
+    if (trilha) {
+      trilha.pause();
+      trilha.currentTime = 0;
+    }
+
+    animacao.classList.remove("fechando");
     animacao.classList.add("concluida");
 
-    temporizadorFinal = setTimeout(function () {
-      animacao.hidden = true;
-
-      animacao.classList.remove(
-        "concluida",
-        "abrindo",
-        "fechando",
-        "estado-aberto"
-      );
-
-      mapa.hidden = true;
-      abertura.hidden = false;
-
-      window.scrollTo(0, 0);
-
-      if (trilha) {
-        trilha.pause();
-        trilha.currentTime = 0;
-      }
-
-      animando = false;
-      temporizadorFinal = null;
-    }, TEMPO_DESAPARECER);
+    temporizadorFinal = setTimeout(
+      esconderAnimacao,
+      TEMPO_DESAPARECER
+    );
   }
 
   function fecharMapa() {
@@ -145,6 +139,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (movimentoReduzido.matches) {
       mapa.hidden = true;
       abertura.hidden = false;
+      animacao.hidden = true;
 
       if (trilha) {
         trilha.pause();
@@ -158,12 +153,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     prepararAnimacao();
 
-    // Posiciona as metades na posição aberta.
+    // Começa com as portas totalmente abertas.
     animacao.classList.add("estado-aberto");
 
     void animacao.offsetWidth;
 
-    // As metades voltam das extremidades para o centro.
+    // As portas voltam das extremidades para o centro.
     animacao.classList.remove("estado-aberto");
     animacao.classList.add("fechando");
 
@@ -176,7 +171,7 @@ document.addEventListener("DOMContentLoaded", function () {
   botaoAbrir.addEventListener("click", abrirMapa);
   botaoFechar.addEventListener("click", fecharMapa);
 
-  // O site sempre começa com o mapa fechado.
+  // Estado inicial.
   mapa.hidden = true;
   animacao.hidden = true;
   abertura.hidden = false;
