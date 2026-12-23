@@ -97,6 +97,7 @@ document.addEventListener("DOMContentLoaded", function () {
     animacao.classList.add("abrindo");
 
     temporizador = setTimeout(function () {
+      animacao.classList.add("estado-aberto")
       animacao.classList.remove("abrindo");
       animacao.classList.add("concluida");
 
