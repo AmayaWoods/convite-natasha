@@ -686,6 +686,13 @@ button {
 ======================================== */
 
 @media (max-width: 650px) {
+  .dress-code {
+    width: 100%;
+    max-width: 520px;
+    margin: 35px auto 20px;
+    padding: 15px 42px;
+  }
+
   .abertura {
     padding: 15px 10px;
   }
