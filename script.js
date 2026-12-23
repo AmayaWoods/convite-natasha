@@ -71,14 +71,27 @@ document.addEventListener("DOMContentLoaded", function () {
     temporizadorFinal = null;
   }
 
+  function mostrarConvite() {
+    mapa.hidden = false;
+
+    // Garante que o navegador registre a opacidade inicial.
+    mapa.classList.remove("aparecendo");
+    void mapa.offsetWidth;
+
+    // Inicia o fade-in.
+    mapa.classList.add("aparecendo");
+  }
+
   function abrirMapa() {
     if (animando) return;
 
     animando = true;
     limparTemporizadores();
 
-    // O convite fica pronto atrás da animação.
-    mapa.hidden = false;
+    // O convite permanece escondido durante toda a animação.
+    mapa.hidden = true;
+    mapa.classList.remove("aparecendo");
+
     abertura.hidden = true;
 
     window.scrollTo(0, 0);
@@ -87,6 +100,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (movimentoReduzido.matches) {
       animacao.hidden = true;
+
+      mostrarConvite();
+
       animando = false;
       return;
     }
@@ -97,6 +113,10 @@ document.addEventListener("DOMContentLoaded", function () {
     animacao.classList.add("abrindo");
 
     temporizador = setTimeout(function () {
+      // O convite só aparece depois que as portas terminam de abrir.
+      mostrarConvite();
+
+      // A animação desaparece enquanto o convite surge.
       animacao.classList.remove("abrindo");
       animacao.classList.add("concluida");
 
@@ -110,8 +130,10 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function finalizarFechamento() {
-    // A capa inicial aparece atrás das portas já fechadas.
+    // Esconde o convite e prepara a capa inicial atrás das portas.
     mapa.hidden = true;
+    mapa.classList.remove("aparecendo");
+
     abertura.hidden = false;
 
     window.scrollTo(0, 0);
@@ -138,6 +160,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (movimentoReduzido.matches) {
       mapa.hidden = true;
+      mapa.classList.remove("aparecendo");
+
       abertura.hidden = false;
       animacao.hidden = true;
 
@@ -147,6 +171,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       window.scrollTo(0, 0);
+
       animando = false;
       return;
     }
@@ -173,6 +198,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Estado inicial.
   mapa.hidden = true;
+  mapa.classList.remove("aparecendo");
+
   animacao.hidden = true;
   abertura.hidden = false;
 
